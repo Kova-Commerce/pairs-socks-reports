@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pairs Socks - Weekly Report - 2026-12-13</title>
+  <style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --obsidian-black:   #131316;
+    --obsidian:         #131316;
+    --kova-azure:       #4A6CF7;
+    --kova-cyan:        #8EA2FB;
+    --kova-emerald:     #34D399;
+    --royal-blue:       #4A6CF7;
+    --vivid-violet:     #8B5CF6;
+    --neon-lime:        #34D399;
+    --card-bg:          #1A1A1F;
+    --card-border:      #262630;
+    --text-primary:     #EAEAEA;
+    --text-secondary:   #A1A1AA;
+    --text-muted:       #8A8A94;
+    --divider:          #2A2A30;
+    --line-strong:      #34343F;
+    --positive-glow:    rgba(52,211,153,0.1);
+    --blue-glow:        rgba(74,108,247,0.12);
+    --cyan-glow:        rgba(74,108,247,0.12);
+    --violet-glow:      rgba(139,92,246,0.15);
+    --ahead:            #34D399;
+    --caution:          #F5A524;
+    --behind:           #F87171;
+    --ahead-wash:       rgba(52,211,153,0.1);
+    --caution-wash:     rgba(245,165,36,0.1);
+    --behind-wash:      rgba(248,113,113,0.08);
+    --accent-fill:      #3756E0;
+    --accent-text:      #8EA2FB;
+    --accent-wash:      rgba(74,108,247,0.12);
+    --font-num:         'Montserrat', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { scrollbar-color: var(--line-strong) transparent; scrollbar-width: thin; }
+  ::selection { background: rgba(74,108,247,0.35); color: #fff; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    background: var(--obsidian);
+    color: var(--text-primary);
+    line-height: 1.6;
+    padding: 32px 40px;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  a { color: var(--accent-text); text-underline-offset: 3px; }
+
+  /* ── HEADER BAR ── */
+  .report-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .report-header .brand-logo { display: flex; align-items: center; gap: 14px; }
+  .report-header .brand-name {
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+  .report-header .brand-sub {
+    font-weight: 500;
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .report-header .report-meta {
+    text-align: right;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* ── SECTION TITLES (sentence case) ── */
+  h1, h2, h3 { font-family: 'Montserrat', sans-serif; color: var(--text-primary); text-transform: none; }
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  h2 {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  h3 {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+  }
+
+  /* ── HEADLINE + DESCRIPTION PAIRING ── */
+  .section-desc {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    max-width: 72ch;
+  }
+  h1 + .section-desc { margin-top: 2px; }
+  h2 + .section-desc { margin-top: -6px; }
+
+  /* ── SECTION LABELS (small group markers, as the dashboard nav groups) ── */
+  .section-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    margin-top: 40px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(255,255,255,0.08); }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  /* ── KPI ROW ── */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .kpi-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .kpi-box:hover { border-color: rgba(255,255,255,0.1); }
+  .kpi-box .kpi-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+  .kpi-box .kpi-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .kpi-box .kpi-delta, .kpi-sub { font-size: 0.75rem; margin-top: 4px; color: var(--text-muted); line-height: 1.4; }
+  .kpi-delta.positive { color: var(--ahead); font-weight: 600; }
+  .kpi-delta.negative { color: var(--behind); font-weight: 600; }
+  .kpi-delta.neutral  { color: var(--text-muted); }
+
+  /* ── TABLES ── */
+  table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; font-feature-settings: 'tnum' 1; }
+  thead th {
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--text-secondary);
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--card-bg);
+  }
+  tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--card-border);
+    color: var(--text-primary);
+  }
+  tbody tr:nth-child(even) { background: rgba(255,255,255,0.012); }
+  tbody tr:hover { background: rgba(255,255,255,0.03); }
+  .table-wrapper, .table-scroll-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Accent values in tables: the old azure/cyan slots become the soft action
+     blue; green stays for good, red is only used by status classes. */
+  .val-blue   { color: var(--accent-text); font-weight: 600; }
+  .val-violet { color: var(--text-primary); font-weight: 600; }
+  .val-cyan   { color: var(--text-primary); font-weight: 600; }
+  .val-green  { color: var(--ahead); font-weight: 600; }
+  .val-red, .val-behind { color: var(--behind); font-weight: 600; }
+  .val-amber, .val-caution { color: var(--caution); font-weight: 600; }
+  .val-muted  { color: var(--text-secondary); font-weight: 600; }
+
+  /* ── BADGES / TAGS ── */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.6;
+    text-transform: none;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .badge-blue   { background: var(--accent-wash); color: var(--accent-text); }
+  .badge-violet { background: rgba(139,92,246,0.15); color: #B79CFA; }
+  .badge-cyan   { background: var(--accent-wash); color: var(--accent-text); }
+  .badge-green, .badge-ahead   { background: var(--ahead-wash); color: var(--ahead); }
+  .badge-caution, .badge-amber { background: var(--caution-wash); color: var(--caution); }
+  .badge-behind, .badge-red    { background: var(--behind-wash); color: var(--behind); }
+  .badge-muted  { background: rgba(255,255,255,0.06); color: var(--text-secondary); }
+
+  /* ── PACE BARS (status-coloured, as the Track tab) ── */
+  .pace-bar { height: 12px; background: var(--card-border); border-radius: 999px; position: relative; overflow: visible; }
+  .pace-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; background: var(--accent-fill); }
+  .pace-fill.ahead { background: var(--ahead); }
+  .pace-fill.caution { background: var(--caution); }
+  .pace-fill.behind { background: var(--behind); }
+  .pace-tick { position: absolute; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; background: var(--text-primary); border-radius: 2px; }
+
+  /* ── BUTTONS ── */
+  .btn, .btn-primary, .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 8px;
+    font-family: 'Montserrat', sans-serif; font-size: 0.8125rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--accent-fill); color: #fff; border-color: var(--accent-fill); }
+  .btn-primary:hover { background: #2F4CCB; border-color: #2F4CCB; }
+  .btn-secondary { background: transparent; color: var(--text-primary); border-color: var(--line-strong); }
+  .btn-secondary:hover { border-color: #4A4A57; background: rgba(255,255,255,0.04); }
+
+  /* ── IN-PAGE NAV (horizontal; same item style as the dashboard sidebar) ── */
+  .report-nav { position: sticky; top: 0; z-index: 100; background: var(--obsidian); border-bottom: 1px solid var(--divider); padding: 8px 0; margin: 0 -40px 28px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .report-nav-inner { display: flex; gap: 4px; padding: 0 40px; min-width: max-content; }
+  .report-nav a {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 12px; border-radius: 8px;
+    font-size: 0.8125rem; font-weight: 500;
+    text-transform: none; letter-spacing: 0;
+    color: var(--text-secondary); text-decoration: none; border: 0;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .report-nav a:hover { color: var(--text-primary); background: rgba(255,255,255,0.03); }
+  .report-nav a.active { color: var(--text-primary); font-weight: 600; background: var(--accent-wash); }
+  [id^="sec-"] { scroll-margin-top: 60px; }
+
+  /* ── UTILITY ── */
+  .text-blue    { color: var(--accent-text); }
+  .text-violet  { color: var(--text-primary); }
+  .text-cyan    { color: var(--text-primary); }
+  .text-green, .text-ahead   { color: var(--ahead); }
+  .text-amber, .text-caution { color: var(--caution); }
+  .text-red, .text-behind    { color: var(--behind); }
+  .text-muted   { color: var(--text-muted); }
+  .text-secondary { color: var(--text-secondary); }
+  .text-right   { text-align: right; }
+  .text-sm { font-size: 0.8125rem; }
+  .mt-1 { margin-top: 8px; }
+  .mt-2 { margin-top: 16px; }
+  .mt-3 { margin-top: 24px; }
+  .mb-1 { margin-bottom: 8px; }
+  .mb-2 { margin-bottom: 16px; }
+  .mb-3 { margin-bottom: 24px; }
+
+  /* ── FOOTER ── */
+  .report-footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--divider);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* Glows are retired in the refresh; classes kept so old markup is harmless. */
+  .glow-blue, .glow-cyan, .glow-violet { text-shadow: none; }
+
+  /* ── MOBILE (shared shell rules; process in report-responsive-qa skill) ── */
+  @media (max-width: 600px) {
+    body { padding: 18px 12px; }
+    h1 { font-size: 1.25rem; }
+    .report-header { padding: 0 0 14px; gap: 10px; }
+    .report-header .report-meta { font-size: 0.75rem; }
+    .report-nav { margin: 0 -12px 20px; }
+    .report-nav-inner { padding: 0 12px; }
+    .card { padding: 14px 12px; overflow-x: auto; }  /* wide tables scroll inside the card instead of bleeding */
+    .card-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.75rem; }
+    th, td { padding: 8px 8px !important; }
+    .kpi-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .kpi-box .kpi-value { font-size: 1.25rem; }
+    .report-footer { flex-wrap: wrap; gap: 4px 16px; }
+  }
+
+  /* ── PRINT / PDF ── */
+  @media print {
+    body { background: #131316; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<style>
+  .tab-row { display:flex; gap:4px; margin-bottom:16px; }
+  .tab-btn { padding:8px 20px; border:1px solid var(--card-border); border-radius:8px; background:transparent; color:var(--text-secondary); font-family:'Montserrat',sans-serif; font-size:0.75rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; cursor:pointer; transition:all 0.15s ease; }
+  .tab-btn:hover { border-color:var(--royal-blue); color:var(--text-primary); }
+  .tab-btn.active { background:var(--blue-glow); border-color:var(--royal-blue); color:var(--royal-blue); }
+  .insight-item { display:flex; align-items:flex-start; gap:12px; padding:12px 0; border-bottom:1px solid var(--card-border); }
+  .insight-item:last-child { border-bottom:none; }
+  .insight-text { font-size:0.85rem; line-height:1.5; color:var(--text-primary); }
+  .trend-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; }
+  .trend-item { background:var(--card-bg); border:1px solid var(--card-border); border-radius:8px; padding:18px; }
+  .trend-label { font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-secondary); margin-bottom:6px; }
+  .trend-value { font-size:1.4rem; font-weight:700; color:var(--text-primary); }
+  .trend-avg { font-size:0.72rem; color:var(--text-muted); margin-top:3px; }
+  .trend-meta { display:flex; align-items:center; gap:8px; margin-top:10px; }
+  .dir-badge { font-size:0.65rem; font-weight:600; padding:2px 8px; border-radius:4px; text-transform:uppercase; letter-spacing:0.05em; }
+  .dir-up { background:rgba(52,211,153,0.15); color:#34D399; }
+  .dir-down { background:rgba(136,136,136,0.15); color:#888; }
+  .dir-flat { background:rgba(14,134,245,0.12); color:#5AABF7; }
+  .streak-badge { font-size:0.65rem; color:var(--text-muted); }
+  .sparkline-wrap { margin-top:8px; }
+  .badge-spike { background:rgba(34,211,238,0.18); color:#8B5CF6; }
+  .source-bar { display:flex; height:28px; border-radius:6px; overflow:hidden; margin-bottom:16px; gap:2px; }
+  .source-segment { display:flex; align-items:center; justify-content:center; font-size:0.6rem; font-weight:600; color:#fff; min-width:20px; }
+  .source-meta { background:#4A6CF7; }
+  .source-google { background:#8B5CF6; }
+  .source-email { background:#34D399; }
+  .source-direct { background:#888; }
+  .source-organic { background:#5AABF7; }
+  .source-other { background:#555; }
+  .yoy-better { color:#34D399; }
+  .yoy-worse { color:#888; }
+  .tracking-notice { padding:16px; text-align:center; color:var(--text-muted); font-size:0.8rem; border:1px dashed var(--card-border); border-radius:8px; }
+.tab-btn,.trend-label,.dir-badge{text-transform:none;letter-spacing:0}
+</style><script>
+function sortTable(tableId, sortBy) {
+  var data = window[tableId + '_data'];
+  if (!data) return;
+  var card = document.getElementById(tableId).closest('.card');
+  card.querySelectorAll('.tab-btn').forEach(function(btn) {
+    btn.classList.remove('active');
+    if ((sortBy === 'revenue' && btn.textContent === 'Total Sales') || (sortBy === 'units' && btn.textContent === 'Units Ordered')) btn.classList.add('active');
+  });
+  var sorted = data.slice().sort(function(a, b) { return b[sortBy] - a[sortBy]; });
+  var tbody = document.querySelector('#' + tableId + ' tbody');
+  var currency = '£';
+  tbody.innerHTML = sorted.map(function(p) {
+    var revCls = p.revenueDelta >= 0 ? 'positive' : 'negative';
+    var unitCls = p.unitsDelta >= 0 ? 'positive' : 'negative';
+    var revD = (p.prevRevenue === 0 && p.revenue === 0) ? '-' : (p.revenueDelta >= 0 ? '+' : '−') + Math.abs(p.revenueDelta).toFixed(1) + '%';
+    var unitD = (p.prevUnits === 0 && p.units === 0) ? '-' : (p.unitsDelta >= 0 ? '+' : '−') + Math.abs(p.unitsDelta).toFixed(1) + '%';
+    return '<tr><td>' + p.name + '</td><td class="text-right">' + currency + p.revenue.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}) + '</td><td class="text-right"><span class="' + revCls + '">' + revD + '</span></td><td class="text-right">' + p.units.toLocaleString('en-GB') + '</td><td class="text-right"><span class="' + unitCls + '">' + unitD + '</span></td></tr>';
+  }).join('');
+  var tR = sorted.reduce(function(s,p){return s+p.revenue},0);
+  var tU = sorted.reduce(function(s,p){return s+p.units},0);
+  var pR = sorted.reduce(function(s,p){return s+p.prevRevenue},0);
+  var pU = sorted.reduce(function(s,p){return s+p.prevUnits},0);
+  var rD = pR===0?(tR>0?100:0):((tR-pR)/pR)*100;
+  var uD = pU===0?(tU>0?100:0):((tU-pU)/pU)*100;
+  tbody.innerHTML += '<tr style="font-weight:700;border-top:2px solid var(--divider);"><td>Total</td><td class="text-right">'+currency+tR.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td><td class="text-right"><span class="'+(rD>=0?'positive':'negative')+'">'+(rD>=0?'+':'')+rD.toFixed(1)+'%</span></td><td class="text-right">'+tU.toLocaleString('en-GB')+'</td><td class="text-right"><span class="'+(uD>=0?'positive':'negative')+'">'+(uD>=0?'+':'')+uD.toFixed(1)+'%</span></td></tr>';
+}
+</script>
+<div class="report-header">
+  <div class="brand-logo">
+    <svg viewBox="0 0 36 36" width="36" height="36">
+  <rect x="0" y="0" width="36" height="36" rx="7" fill="#0D0D14" stroke="rgba(142,162,251,0.14)" stroke-width="1"/>
+  <defs><linearGradient id="kcGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#4A6CF7"/><stop offset="100%" style="stop-color:#8EA2FB"/></linearGradient></defs>
+  <text x="18" y="25" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="16" letter-spacing="-0.5" fill="url(#kcGrad)">KC</text>
+</svg>
+    <div>
+      <div class="brand-name">Kova</div>
+      <div class="brand-sub">Commerce</div>
+    </div>
+  </div>
+  <div class="report-meta">
+    <div style="font-weight:600; color:var(--text-primary);">Weekly Performance Report</div>
+    <div>Pairs Socks</div>
+    <div>7 Dec 2026 - 13 Dec 2026</div>
+  </div>
+</div><p class="section-desc" style="margin-bottom:8px;">7 Dec 2026 - 13 Dec 2026 vs 30 Nov 2026 - 6 Dec 2026</p><div class="section-label">Overview</div><h1>Pairs Socks</h1><p class="section-desc">Weekly performance snapshot across all channels.</p><div class="story-card" style="margin:0 0 18px;padding:14px 18px;border-radius:12px;background:#1A1A1F;border:1px solid #262630;border-left:3px solid #3756E0;"><div style="font-size:11px;color:#8EA2FB;margin-bottom:6px;">This week</div><div style="font-size:16px;line-height:1.5;color:#EAEAEA;">Sales last week were £246,425, up 20% on the week before. Ad spend was £67,435, and the biggest change was order volume, up 26%.</div></div><div class="kpi-row"><div class="kpi-box">
+    <div class="kpi-label">Revenue</div>
+    <div class="kpi-value">£246,425</div>
+    <div class="kpi-delta positive">+20.4% vs prev</div>
+  </div><div class="kpi-box">
+    <div class="kpi-label">Orders</div>
+    <div class="kpi-value">5068</div>
+    <div class="kpi-delta positive">+26.1% vs prev</div>
+  </div><div class="kpi-box">
+    <div class="kpi-label">AOV</div>
+    <div class="kpi-value">£48.62</div>
+    <div class="kpi-delta negative">−4.5% vs prev</div>
+  </div><div class="kpi-box">
+    <div class="kpi-label">New customers</div>
+    <div class="kpi-value">4142</div>
+    <div class="kpi-delta positive">+35.6% vs prev</div>
+  </div><div class="kpi-box">
+    <div class="kpi-label">Blended ROAS</div>
+    <div class="kpi-value">3.65x</div>
+    <div class="kpi-delta positive">+0.9% vs prev</div>
+  </div></div><div class="section-label">Monthly Pace</div><h2>Forecast vs actual - December 2026</h2><p class="section-desc">13 of 31 days reported (42% of month). Click forecast values to adjust.</p><div class="card" id="forecast-pace-card"
+    data-month-key="2026-12"
+    data-storage-key="forecast_2026-12"
+    data-mtd-revenue="423513.93"
+    data-mtd-spend="115897.42"
+    data-days-reported="13"
+    data-days-in-month="31"
+    data-default-rev="681000"
+    data-default-spend="113547"
+    data-currency="£">
+
+    <!-- Track-style pace bars (same look as the daily report); filled by recalc() below -->
+    <div id="forecast-bars" style="margin-bottom:20px;">
+      <div id="fb-rev" style="margin-bottom:24px;"></div>
+      <div id="fb-spend"></div>
+    </div>
+
+    <table><thead><tr><th>Metric</th><th class="text-right">Forecast</th><th class="text-right">MTD actual</th><th class="text-right">Paced target</th><th class="text-right">vs pace</th></tr></thead><tbody>
+      <tr id="forecast-row-revenue">
+        <td style="font-weight:600;">Revenue</td>
+        <td class="text-right"><span class="forecast-input-wrap">£<input type="text" id="forecast-rev-input" class="forecast-editable" inputmode="numeric" /></span></td>
+        <td class="text-right" id="forecast-rev-actual"></td>
+        <td class="text-right" style="color:var(--text-secondary);" id="forecast-rev-paced"></td>
+        <td class="text-right" id="forecast-rev-delta"></td>
+      </tr>
+      <tr id="forecast-row-spend">
+        <td style="font-weight:600;">Ad spend</td>
+        <td class="text-right"><span class="forecast-input-wrap">£<input type="text" id="forecast-spend-input" class="forecast-editable" inputmode="numeric" /></span></td>
+        <td class="text-right" id="forecast-spend-actual"></td>
+        <td class="text-right" style="color:var(--text-secondary);" id="forecast-spend-paced"></td>
+        <td class="text-right" id="forecast-spend-delta"></td>
+      </tr>
+      <tr style="border-top:2px solid var(--divider);">
+        <td colspan="5" id="forecast-projections" style="font-size:0.78rem;color:var(--text-secondary);padding-top:8px;"></td>
+      </tr>
+    </tbody></table>
+    <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:10px;">
+      <button id="forecast-reset-btn" style="font-size:0.72rem;padding:4px 10px;border-radius:4px;border:1px solid var(--divider);background:transparent;color:var(--text-secondary);cursor:pointer;">Reset to default</button>
+      <a href="https://web-production-acb2a.up.railway.app/dashboard/pairssocks?key=kova-pairs-2026" target="_blank" rel="noopener" style="font-size:0.72rem;padding:6px 14px;border-radius:4px;background:var(--kova-azure);color:#fff;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:5px;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">View Full Forecast Dashboard &rarr;</a>
+    </div>
+  </div>
+  <style>
+    .forecast-editable {
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px dashed var(--royal-blue);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 700;
+      text-align: right;
+      width: 90px;
+      padding: 2px 0;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .forecast-editable:focus {
+      border-bottom-color: var(--kova-cyan);
+      border-bottom-style: solid;
+    }
+    .forecast-input-wrap {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    #forecast-reset-btn:hover {
+      border-color: var(--royal-blue);
+      color: var(--text-primary);
+    }
+  </style>
+  <script>
+  (function() {
+    var card = document.getElementById('forecast-pace-card');
+    if (!card) return;
+    var storageKey = card.dataset.storageKey;
+    var mtdRev = parseFloat(card.dataset.mtdRevenue);
+    var mtdSpend = parseFloat(card.dataset.mtdSpend);
+    var daysReported = parseInt(card.dataset.daysReported);
+    var daysInMonth = parseInt(card.dataset.daysInMonth);
+    var defaultRev = parseFloat(card.dataset.defaultRev);
+    var defaultSpend = parseFloat(card.dataset.defaultSpend);
+    var cur = card.dataset.currency;
+
+    var revInput = document.getElementById('forecast-rev-input');
+    var spendInput = document.getElementById('forecast-spend-input');
+
+    function fmtVal(v) {
+      return cur + Math.round(v).toLocaleString('en-GB');
+    }
+
+    function loadSaved() {
+      try {
+        var saved = JSON.parse(localStorage.getItem(storageKey));
+        return saved || {};
+      } catch(e) { return {}; }
+    }
+
+    // Persist the user's override alongside the server default that was in force
+    // when they made it. If the KC Dashboard plan later moves, the stored baseline
+    // no longer matches and the override is discarded on load (see init below).
+    function saveForecast(rev, spend) {
+      localStorage.setItem(storageKey, JSON.stringify({
+        revenue: rev, spend: spend, baseRev: defaultRev, baseSpend: defaultSpend
+      }));
+    }
+
+    // Track-style bar: fill = MTD actual vs month forecast, marker = where we should be today.
+    // Revenue fill is status-coloured (ahead / within 10% / behind); spend uses the accent fill.
+    function renderPaceBar(id, label, actual, forecast, isSpend) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (!(forecast > 0)) { el.innerHTML = ''; el.style.display = 'none'; return; }
+      el.style.display = '';
+      var paced = forecast * (daysReported / daysInMonth);
+      var vs = paced > 0 ? ((actual - paced) / paced) * 100 : 0;
+      var fillPct = Math.min((actual / forecast) * 100, 100);
+      var markerPct = (daysReported / daysInMonth) * 100;
+      var fill = isSpend ? 'var(--accent-fill)' : (vs >= 0 ? 'var(--ahead)' : vs >= -10 ? 'var(--caution)' : 'var(--behind)');
+      var cls = isSpend ? (vs <= 0 ? 'positive' : 'negative') : (vs >= 0 ? 'positive' : 'negative');
+      var proj = daysReported > 0 ? (actual / daysReported) * daysInMonth : 0;
+      el.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">' +
+          '<span style="font-size:0.75rem;font-weight:700;color:var(--text-secondary);">' + label + '</span>' +
+          '<span style="font-size:0.85rem;font-weight:600;">' + fmtVal(actual) + ' <span style="color:var(--text-secondary);font-weight:400;">of ' + fmtVal(forecast) + '</span></span>' +
+        '</div>' +
+        '<div style="position:relative;height:28px;background:var(--card-border);border-radius:6px;overflow:visible;">' +
+          '<div style="height:100%;width:' + fillPct.toFixed(1) + '%;background:' + fill + ';border-radius:6px;transition:width 0.3s;"></div>' +
+          '<div style="position:absolute;top:-4px;bottom:-4px;left:' + markerPct.toFixed(1) + '%;width:2px;background:var(--text-secondary);border-radius:1px;" title="Paced target: ' + fmtVal(paced) + '"></div>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;margin-top:6px;font-size:0.72rem;color:var(--text-secondary);">' +
+          '<span>Paced target: ' + fmtVal(paced) + '</span>' +
+          '<span class="' + cls + '">' + (vs >= 0 ? '+' : '−') + Math.abs(vs).toFixed(1) + '% vs pace</span>' +
+        '</div>' +
+        '<div style="font-size:0.72rem;color:var(--text-muted);margin-top:2px;">Projected EOM: ' + fmtVal(proj) + '</div>';
+    }
+
+    function recalc(persist) {
+      var revForecast = parseFloat(revInput.value.replace(/[^0-9.]/g, '')) || 0;
+      var spendForecast = parseFloat(spendInput.value.replace(/[^0-9.]/g, '')) || 0;
+
+      // Revenue row
+      var revActualEl = document.getElementById('forecast-rev-actual');
+      var revPacedEl = document.getElementById('forecast-rev-paced');
+      var revDeltaEl = document.getElementById('forecast-rev-delta');
+      revActualEl.textContent = fmtVal(mtdRev);
+      if (revForecast > 0) {
+        var revPaced = revForecast * (daysReported / daysInMonth);
+        var revVsPace = revPaced > 0 ? ((mtdRev - revPaced) / revPaced) * 100 : 0;
+        revPacedEl.textContent = fmtVal(revPaced);
+        revDeltaEl.innerHTML = '<span class="' + (revVsPace >= 0 ? 'positive' : 'negative') + '">' + (revVsPace >= 0 ? '+' : '−') + Math.abs(revVsPace).toFixed(1) + '%</span>';
+      } else {
+        revPacedEl.textContent = '-';
+        revDeltaEl.textContent = '-';
+      }
+
+      // Spend row (under pace = good)
+      var spendActualEl = document.getElementById('forecast-spend-actual');
+      var spendPacedEl = document.getElementById('forecast-spend-paced');
+      var spendDeltaEl = document.getElementById('forecast-spend-delta');
+      spendActualEl.textContent = fmtVal(mtdSpend);
+      if (spendForecast > 0) {
+        var spendPaced = spendForecast * (daysReported / daysInMonth);
+        var spendVsPace = spendPaced > 0 ? ((mtdSpend - spendPaced) / spendPaced) * 100 : 0;
+        spendPacedEl.textContent = fmtVal(spendPaced);
+        // Invert: under-spending is positive (green)
+        var spendDeltaClass = spendVsPace <= 0 ? 'positive' : 'negative';
+        spendDeltaEl.innerHTML = '<span class="' + spendDeltaClass + '">' + (spendVsPace >= 0 ? '+' : '−') + Math.abs(spendVsPace).toFixed(1) + '%</span>';
+      } else {
+        spendPacedEl.textContent = '-';
+        spendDeltaEl.textContent = '-';
+      }
+
+      // Projections
+      var projEl = document.getElementById('forecast-projections');
+      var parts = [];
+      if (daysReported > 0) {
+        var projRev = (mtdRev / daysReported) * daysInMonth;
+        var projSpend = (mtdSpend / daysReported) * daysInMonth;
+        if (revForecast > 0) {
+          parts.push('Projected Revenue: ' + fmtVal(projRev) + ' (' + Math.round(projRev / revForecast * 100) + '% of forecast)');
+        }
+        if (spendForecast > 0) {
+          parts.push('Projected Spend: ' + fmtVal(projSpend) + ' (' + Math.round(projSpend / spendForecast * 100) + '% of budget)');
+        }
+      }
+      projEl.textContent = parts.join('. ') + (parts.length ? '.' : '');
+
+      renderPaceBar('fb-rev', 'Revenue', mtdRev, revForecast, false);
+      renderPaceBar('fb-spend', 'Ad spend', mtdSpend, spendForecast, true);
+
+      if (persist) saveForecast(revForecast, spendForecast);
+    }
+
+    // Init. The KC Dashboard number (defaultRev/defaultSpend, mirrored onto disk by
+    // scripts/sync-monthly-targets.mjs at generation time) is the source of truth.
+    // A saved override is only honoured while the server default it was made against
+    // is unchanged; once the plan moves, the override is dropped so the client always
+    // sees the live goal. Legacy entries have no baseline and are treated as stale.
+    var saved = loadSaved();
+    var revOverride = saved.baseRev === defaultRev ? saved.revenue : null;
+    var spendOverride = saved.baseSpend === defaultSpend ? saved.spend : null;
+    revInput.value = Math.round(revOverride || defaultRev) || '';
+    spendInput.value = Math.round(spendOverride || defaultSpend) || '';
+    // Do not persist on load — merely opening the page must never freeze the goal.
+    recalc(false);
+
+    function onEdit() { recalc(true); }
+    revInput.addEventListener('input', onEdit);
+    spendInput.addEventListener('input', onEdit);
+    revInput.addEventListener('focus', function() { this.select(); });
+    spendInput.addEventListener('focus', function() { this.select(); });
+
+    document.getElementById('forecast-reset-btn').addEventListener('click', function() {
+      localStorage.removeItem(storageKey);
+      revInput.value = Math.round(defaultRev) || '';
+      spendInput.value = Math.round(defaultSpend) || '';
+      recalc(false);
+    });
+  })();
+  </script><div class="section-label">Revenue Intelligence</div><h2>Weekly revenue drivers</h2><p class="section-desc">What drove this week's performance. Key differences vs last week across email, paid, and organic channels.</p><div class="card" style="margin-bottom:12px;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;"><span style="font-size:0.6rem;font-weight:700;padding:2px 7px;border-radius:3px;background:#34D39920;color:#34D399;">high</span><span style="font-size:0.6rem;font-weight:700;padding:2px 7px;border-radius:3px;background:#34D39920;color:#34D399;">EMAIL</span><span style="font-weight:700;font-size:0.95rem;">Email Campaigns Drove £19,889.82 Revenue</span></div><div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px;"><div style="background:var(--body-bg);border:1px solid var(--card-border);border-radius:6px;padding:10px 14px;min-width:120px;"><div style="font-size:0.68rem;color:var(--text-secondary);margin-bottom:4px;">Campaigns Sent</div><div style="font-size:1.1rem;font-weight:700;color:var(--text-primary);">5</div><div style="font-size:0.72rem;color:var(--text-muted);">prev: 5</div></div><div style="background:var(--body-bg);border:1px solid var(--card-border);border-radius:6px;padding:10px 14px;min-width:120px;"><div style="font-size:0.68rem;color:var(--text-secondary);margin-bottom:4px;">Total Recipients</div><div style="font-size:1.1rem;font-weight:700;color:var(--text-primary);">168,318</div><div style="font-size:0.72rem;color:var(--text-muted);">prev: 215,733</div></div><div style="background:var(--body-bg);border:1px solid var(--card-border);border-radius:6px;padding:10px 14px;min-width:120px;"><div style="font-size:0.68rem;color:var(--text-secondary);margin-bottom:4px;">Campaign Revenue</div><div style="font-size:1.1rem;font-weight:700;color:var(--text-primary);">£19,889.82</div><div style="font-size:0.72rem;color:var(--text-muted);">prev: £31,107.05</div><div style="font-size:0.72rem;margin-top:2px;"><span class="negative">−36.1%</span></div></div><div style="background:var(--body-bg);border:1px solid var(--card-border);border-radius:6px;padding:10px 14px;min-width:120px;"><div style="font-size:0.68rem;color:var(--text-secondary);margin-bottom:4px;">Conversions</div><div style="font-size:1.1rem;font-weight:700;color:var(--text-primary);">386</div></div></div><div style="margin-bottom:12px;"><table><thead><tr><th>Campaign</th><th class="text-right">Sent</th><th class="text-right">Recipients</th><th class="text-right">Revenue</th><th class="text-right">Conv</th><th class="text-right">Open Rate</th><th class="text-right">Click Rate</th></tr></thead><tbody><tr><td>A free pair of Merino - Tues 8th Dec</td><td class="text-right" style="white-space:nowrap;">Tue 8 Dec</td><td class="text-right">52,591</td><td class="text-right val-blue">£8,658.89</td><td class="text-right">160</td><td class="text-right">46.4%</td><td class="text-right">1.1%</td></tr><tr><td>For him - Fri 11th Dec</td><td class="text-right" style="white-space:nowrap;">Fri 11 Dec</td><td class="text-right">47,192</td><td class="text-right val-blue">£5,505.12</td><td class="text-right">107</td><td class="text-right">51.6%</td><td class="text-right">0.5%</td></tr><tr><td>Red socks for Christmas morning - Thurs 10th Dec</td><td class="text-right" style="white-space:nowrap;">Thu 10 Dec</td><td class="text-right">44,548</td><td class="text-right val-blue">£4,080.70</td><td class="text-right">87</td><td class="text-right">53.4%</td><td class="text-right">0.7%</td></tr><tr><td>Inky Blue - Sun 13th Dec</td><td class="text-right" style="white-space:nowrap;">Sun 13 Dec</td><td class="text-right">16,593</td><td class="text-right val-blue">£1,532.10</td><td class="text-right">30</td><td class="text-right">48.2%</td><td class="text-right">0.9%</td></tr><tr><td>[US] LOD last chance - Thurs 10th Dec</td><td class="text-right" style="white-space:nowrap;">Thu 10 Dec</td><td class="text-right">7,394</td><td class="text-right val-blue">£113.01</td><td class="text-right">2</td><td class="text-right">25.6%</td><td class="text-right">0.3%</td></tr></tbody></table></div><div style="font-size:0.82rem;line-height:1.6;color:var(--text-primary);margin-bottom:0px;">5 campaigns sent (vs 5 last week). Campaign revenue down 36% to £19,889.82.</div></div><div class="card" style="margin-bottom:12px;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;"><span style="font-size:0.6rem;font-weight:700;padding:2px 7px;border-radius:3px;background:#34D39920;color:#34D399;">high</span><span style="font-size:0.6rem;font-weight:700;padding:2px 7px;border-radius:3px;background:#8B5CF620;color:#8B5CF6;">FLOWS</span><span style="font-weight:700;font-size:0.95rem;">Flow Spiked: £4,086.90 from 1 flow</span></div><div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px;"><div style="background:var(--body-bg);border:1px solid var(--card-border);border-radius:6px;padding:10px 14px;min-width:120px;"><div style="font-size:0.68rem;color:var(--text-secondary);margin-bottom:4px;">Abandoned Checkout | Rebrand | Sep 2025 | Littledata</div><div style="font-size:1.1rem;font-weight:700;color:var(--text-primary);">£4,086.90</div><div style="font-size:0.68rem;color:var(--text-muted);margin-top:2px;">1,032 recipients | £3.96/recip</div></div></div><div style="margin-bottom:12px;"><table><thead><tr><th>Flow</th><th class="text-right">Recipients</th><th class="text-right">Revenue</th><th class="text-right">Rev/Recip</th><th class="text-right">Conv</th><th class="text-right">vs Last Week</th></tr></thead><tbody><tr><td>Abandoned Checkout | Rebrand | Sep 2025 | Littledata</td><td class="text-right">1,032</td><td class="text-right val-blue">£4,086.90</td><td class="text-right">£3.96</td><td class="text-right">79</td><td class="text-right"><span class="positive">+86.8%</span></td></tr></tbody></table></div><div style="font-size:0.82rem;line-height:1.6;color:var(--text-primary);margin-bottom:0px;">Abandoned Checkout | Rebrand | Sep 2025 | Littledata generated £4,086.90 from 1,032 recipients (£3.96/recipient). Revenue up 87% vs last week.</div></div><div class="card" style="margin-bottom:12px;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;"><span style="font-size:0.6rem;font-weight:700;padding:2px 7px;border-radius:3px;background:#4A6CF720;color:#4A6CF7;">medium</span><span style="font-size:0.6rem;font-weight:700;padding:2px 7px;border-radius:3px;background:#4A6CF720;color:#4A6CF7;">BRANDED SEARCH</span><span style="font-weight:700;font-size:0.95rem;">Branded Search Up 33%</span></div><div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px;"><div style="background:var(--body-bg);border:1px solid var(--card-border);border-radius:6px;padding:10px 14px;min-width:120px;"><div style="font-size:0.68rem;color:var(--text-secondary);margin-bottom:4px;">Branded Clicks</div><div style="font-size:1.1rem;font-weight:700;color:var(--text-primary);">10,895</div></div><div style="background:var(--body-bg);border:1px solid var(--card-border);border-radius:6px;padding:10px 14px;min-width:120px;"><div style="font-size:0.68rem;color:var(--text-secondary);margin-bottom:4px;">Branded Revenue</div><div style="font-size:1.1rem;font-weight:700;color:var(--text-primary);">£66,169</div></div><div style="background:var(--body-bg);border:1px solid var(--card-border);border-radius:6px;padding:10px 14px;min-width:120px;"><div style="font-size:0.68rem;color:var(--text-secondary);margin-bottom:4px;">Branded ROAS</div><div style="font-size:1.1rem;font-weight:700;color:var(--text-primary);">6.97x</div></div></div><div style="font-size:0.82rem;line-height:1.6;color:var(--text-primary);margin-bottom:0px;">Branded campaigns: 10,895 clicks (+32.7% WoW) at 6.97x ROAS. Revenue: £66,169.</div></div><div class="card" style="margin-bottom:12px;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;"><span style="font-size:0.6rem;font-weight:700;padding:2px 7px;border-radius:3px;background:#4A6CF720;color:#4A6CF7;">medium</span><span style="font-size:0.6rem;font-weight:700;padding:2px 7px;border-radius:3px;background:#A78BFA20;color:#A78BFA;">CROSS-CHANNEL</span><span style="font-weight:700;font-size:0.95rem;">Email Driving 16% of Total Revenue</span></div><div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px;"><div style="background:var(--body-bg);border:1px solid var(--card-border);border-radius:6px;padding:10px 14px;min-width:120px;"><div style="font-size:0.68rem;color:var(--text-secondary);margin-bottom:4px;">Email Revenue</div><div style="font-size:1.1rem;font-weight:700;color:var(--text-primary);">£39,275.50</div></div><div style="background:var(--body-bg);border:1px solid var(--card-border);border-radius:6px;padding:10px 14px;min-width:120px;"><div style="font-size:0.68rem;color:var(--text-secondary);margin-bottom:4px;">% of Store Revenue</div><div style="font-size:1.1rem;font-weight:700;color:var(--text-primary);">15.9%</div></div><div style="background:var(--body-bg);border:1px solid var(--card-border);border-radius:6px;padding:10px 14px;min-width:120px;"><div style="font-size:0.68rem;color:var(--text-secondary);margin-bottom:4px;">% of Revenue Uplift</div><div style="font-size:1.1rem;font-weight:700;color:var(--text-primary);">94%</div></div></div><div style="font-size:0.82rem;line-height:1.6;color:var(--text-primary);margin-bottom:0px;">Total email revenue (campaigns + flows): £39,275.50, accounting for 16% of store revenue. Email accounts for an estimated 94% of the total revenue uplift vs last week.</div></div><div class="section-label">Attribution Gap</div><h2>Platform vs actual revenue</h2><p class="section-desc">Without a third-party attribution tool, we compare platform-reported conversions against actual Shopify revenue to understand the gap. Blended ROAS uses actual store revenue / total ad spend.</p><div class="kpi-row"><div class="kpi-box">
+    <div class="kpi-label">Platform revenue</div>
+    <div class="kpi-value">£223,106</div>
+    <div class="kpi-delta positive">+30.2% vs prev</div>
+  </div><div class="kpi-box">
+    <div class="kpi-label">Actual revenue</div>
+    <div class="kpi-value">£246,425</div>
+    <div class="kpi-delta positive">+20.4% vs prev</div>
+  </div><div class="kpi-box">
+    <div class="kpi-label">Platform ROAS</div>
+    <div class="kpi-value">3.31x</div>
+    <div class="kpi-delta positive">+9.1% vs prev</div>
+  </div><div class="kpi-box">
+    <div class="kpi-label">Blended ROAS</div>
+    <div class="kpi-value">3.65x</div>
+    <div class="kpi-delta positive">+0.9% vs prev</div>
+  </div><div class="kpi-box">
+    <div class="kpi-label">Report rate</div>
+    <div class="kpi-value">91%</div>
+    <div class="kpi-delta positive">+6.8% vs prev</div>
+  </div></div><div class="card" style="margin-bottom:16px;"><div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:10px;">Revenue attribution breakdown</div><div style="display:flex;gap:3px;height:32px;border-radius:6px;overflow:hidden;margin-bottom:12px;"><div style="width:44.7%;background:#4A6CF7;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:600;color:#fff;">Meta 45%</div><div style="width:45.9%;background:#8B5CF6;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:600;color:#fff;">Google 46%</div><div style="width:9.5%;background:#374151;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:600;color:#9CA3AF;">Unattributed 9%</div></div><div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px;"><div style="font-size:0.72rem;display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#4A6CF7;"></span>Meta: £110,066</div><div style="font-size:0.72rem;display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#8B5CF6;"></span>Google: £113,040</div><div style="font-size:0.72rem;display:flex;align-items:center;gap:4px;"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#374151;"></span>Unattributed: £23,319</div></div><table><thead><tr><th>Metric</th><th class="text-right">Meta</th><th class="text-right">Google</th><th class="text-right">Combined</th></tr></thead><tbody><tr><td>Platform Spend</td><td class="text-right">£38,319</td><td class="text-right">£29,117</td><td class="text-right">£67,435</td></tr><tr><td>Platform-Reported Revenue</td><td class="text-right">£110,066</td><td class="text-right">£113,040</td><td class="text-right">£223,106</td></tr><tr><td>Platform-Reported Conversions</td><td class="text-right">2098</td><td class="text-right">2348</td><td class="text-right">4446</td></tr><tr><td>Platform ROAS</td><td class="text-right val-blue">2.87x</td><td class="text-right val-blue">3.88x</td><td class="text-right val-blue">3.31x</td></tr><tr style="border-top:2px solid var(--divider);font-weight:600;"><td>Actual Shopify Revenue</td><td colspan="2"></td><td class="text-right">£246,425</td></tr><tr style="font-weight:600;"><td>Blended ROAS (Actual Rev / Spend)</td><td colspan="2"></td><td class="text-right" style="font-size:1.05rem;"><span class="val-blue">3.65x</span></td></tr><tr><td>CPA (Platform-Reported)</td><td colspan="2"></td><td class="text-right">£15.17</td></tr><tr><td>CPA (Actual Orders)</td><td colspan="2"></td><td class="text-right">£13.31</td></tr></tbody></table></div><div class="card"><div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:10px;">Daily spend vs revenue correlation</div><table><thead><tr><th>Day</th><th class="text-right">Spend</th><th class="text-right">Plat Rev</th><th class="text-right">Actual Rev</th><th class="text-right">Orders</th><th class="text-right">Plat Conv</th><th class="text-right">Plat ROAS</th><th class="text-right">Blended ROAS</th><th class="text-right">Report Rate</th></tr></thead><tbody><tr>
+        <td>Mon 7</td>
+        <td class="text-right">£8,972</td>
+        <td class="text-right">£26,680</td>
+        <td class="text-right">£29,473</td>
+        <td class="text-right">636</td>
+        <td class="text-right">535</td>
+        <td class="text-right val-blue">2.97x</td>
+        <td class="text-right" style="font-weight:600;">3.28x</td>
+        <td class="text-right" style="color:var(--text-secondary);">91%</td>
+      </tr><tr>
+        <td>Tue 8</td>
+        <td class="text-right">£8,235</td>
+        <td class="text-right">£32,181</td>
+        <td class="text-right">£32,614</td>
+        <td class="text-right">642</td>
+        <td class="text-right">584</td>
+        <td class="text-right val-blue">3.91x</td>
+        <td class="text-right" style="font-weight:600;">3.96x</td>
+        <td class="text-right" style="color:var(--text-secondary);">99%</td>
+      </tr><tr>
+        <td>Wed 9</td>
+        <td class="text-right">£8,951</td>
+        <td class="text-right">£30,099</td>
+        <td class="text-right">£34,271</td>
+        <td class="text-right">682</td>
+        <td class="text-right">592</td>
+        <td class="text-right val-blue">3.36x</td>
+        <td class="text-right" style="font-weight:600;">3.83x</td>
+        <td class="text-right" style="color:var(--text-secondary);">88%</td>
+      </tr><tr>
+        <td>Thu 10</td>
+        <td class="text-right">£9,220</td>
+        <td class="text-right">£31,927</td>
+        <td class="text-right">£36,738</td>
+        <td class="text-right">723</td>
+        <td class="text-right">635</td>
+        <td class="text-right val-blue">3.46x</td>
+        <td class="text-right" style="font-weight:600;">3.98x</td>
+        <td class="text-right" style="color:var(--text-secondary);">87%</td>
+      </tr><tr>
+        <td>Fri 11</td>
+        <td class="text-right">£9,172</td>
+        <td class="text-right">£29,452</td>
+        <td class="text-right">£32,891</td>
+        <td class="text-right">660</td>
+        <td class="text-right">588</td>
+        <td class="text-right val-blue">3.21x</td>
+        <td class="text-right" style="font-weight:600;">3.59x</td>
+        <td class="text-right" style="color:var(--text-secondary);">90%</td>
+      </tr><tr>
+        <td>Sat 12</td>
+        <td class="text-right">£10,415</td>
+        <td class="text-right">£31,335</td>
+        <td class="text-right">£37,941</td>
+        <td class="text-right">774</td>
+        <td class="text-right">628</td>
+        <td class="text-right val-blue">3.01x</td>
+        <td class="text-right" style="font-weight:600;">3.64x</td>
+        <td class="text-right" style="color:var(--text-secondary);">83%</td>
+      </tr><tr>
+        <td>Sun 13</td>
+        <td class="text-right">£12,470</td>
+        <td class="text-right">£41,432</td>
+        <td class="text-right">£45,424</td>
+        <td class="text-right">951</td>
+        <td class="text-right">884</td>
+        <td class="text-right val-blue">3.32x</td>
+        <td class="text-right" style="font-weight:600;">3.64x</td>
+        <td class="text-right" style="color:var(--text-secondary);">91%</td>
+      </tr><tr style="font-weight:700; border-top:2px solid var(--divider);">
+      <td>Total</td>
+      <td class="text-right">£67,435</td>
+      <td class="text-right">£223,106</td>
+      <td class="text-right">£246,425</td>
+      <td class="text-right">5068</td>
+      <td class="text-right">4446</td>
+      <td class="text-right val-blue">3.31x</td>
+      <td class="text-right" style="font-weight:700;">3.65x</td>
+      <td class="text-right">91%</td>
+    </tr></tbody></table></div><div class="section-label">Anomaly Detection</div><h2>Spike analysis</h2><p class="section-desc">Significant daily anomalies. Single-day spikes (&ge;100% deviation) are flagged immediately. Smaller deviations (50-99%) only appear if they persist for 2+ days.</p><div class="card" style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px;"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="dir-badge dir-up">&#9650; SPEND UP</span><span style="font-size:0.6rem;font-weight:700;padding:2px 7px;border-radius:3px;background:#4A6CF725;color:#4A6CF7;">SPIKE</span><span style="font-weight:700;font-size:0.95rem;">Sunday 13 Dec</span></div><div style="font-size:0.8rem;color:var(--text-secondary);">£12,470 vs £2,613 30d avg (Google) (+377% above)</div></div><div style="margin-bottom:12px;"><div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">Platform split</div><div style="display:flex;gap:3px;height:22px;border-radius:4px;overflow:hidden;margin-bottom:4px;"><div style="width:55%;background:#4A6CF7;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:600;color:#fff;">Meta 55%</div><div style="width:45%;background:#8B5CF6;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:600;color:#fff;">Google 45%</div></div><div style="font-size:0.78rem;color:var(--text-secondary);">Meta: £6,841 | Google: £5,629 | vs 30d daily avg: <span class="positive">+110%</span></div></div><div style="margin-bottom:12px;"><div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">Top campaign contributors</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#8B5CF620;color:#8B5CF6;margin-right:4px;">Google</span>CS | Shopping | High | All Products 25: £3,488 spent (28% of total) -- +£1,345 vs £2,143 daily avg | Day ROAS: 2.09x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#4A6CF720;color:#4A6CF7;margin-right:4px;">Meta</span>CS | Cold/Warm/Hot | Purchases | Post Rebrand | Evergreen: £6,355 spent (51% of total) -- +£1,333 vs £5,022 daily avg | Day ROAS: 2.95x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#8B5CF620;color:#8B5CF6;margin-right:4px;">Google</span>CS | Search | Brand: £472 spent (4% of total) -- +£121 vs £351 daily avg | Day ROAS: 21.57x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#4A6CF720;color:#4A6CF7;margin-right:4px;">Meta</span>CS | Cold/Warm | Purchases | Q4 Test Arena | ABO: £256 spent (2% of total) -- +£31 vs £225 daily avg | Day ROAS: 3.91x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#8B5CF620;color:#8B5CF6;margin-right:4px;">Google</span>CS | Performance Max | All Products Post Rebrand: £1,035 spent (8% of total) -- +£30 vs £1,005 daily avg | Day ROAS: 2.58x</div></div><div style="margin-bottom:12px;"><div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">Why this likely happened</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);margin-bottom:4px;">"CS | Shopping | High | All Products 25" (Google) spent £3,488 vs £2,143 daily avg.</div></div><div style="display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:6px;background:#34D39915;"><span style="color:#34D399;font-weight:700;font-size:0.8rem;white-space:nowrap;">&#9650; SCALE</span><span style="font-size:0.82rem;line-height:1.5;">Day ROAS was 3.32x. Consider increasing budgets on top performers.</span></div></div><div class="card" style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px;"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="dir-badge dir-up">&#9650; REVENUE UP</span><span style="font-size:0.6rem;font-weight:700;padding:2px 7px;border-radius:3px;background:#4A6CF725;color:#4A6CF7;">SPIKE</span><span style="font-weight:700;font-size:0.95rem;">Sunday 13 Dec</span></div><div style="font-size:0.8rem;color:var(--text-secondary);">£41,432 vs £10,123 30d avg (Google) (+309% above)</div></div><div style="margin-bottom:12px;"><div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">Platform split</div><div style="display:flex;gap:3px;height:22px;border-radius:4px;overflow:hidden;margin-bottom:4px;"><div style="width:48%;background:#4A6CF7;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:600;color:#fff;">Meta 48%</div><div style="width:52%;background:#8B5CF6;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:600;color:#fff;">Google 52%</div></div><div style="font-size:0.78rem;color:var(--text-secondary);">Meta: £20,087 | Google: £21,344 | vs 30d daily avg: <span class="positive">+109%</span></div></div><div style="margin-bottom:12px;"><div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">Top campaign contributors</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#8B5CF620;color:#8B5CF6;margin-right:4px;">Google</span>CS | Shopping | High | All Products 25: £3,488 spent (8% of total) -- +£1,345 vs £2,143 daily avg | Day ROAS: 2.09x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#4A6CF720;color:#4A6CF7;margin-right:4px;">Meta</span>CS | Cold/Warm/Hot | Purchases | Post Rebrand | Evergreen: £6,355 spent (15% of total) -- +£1,333 vs £5,022 daily avg | Day ROAS: 2.95x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#8B5CF620;color:#8B5CF6;margin-right:4px;">Google</span>CS | Search | Brand: £472 spent (1% of total) -- +£121 vs £351 daily avg | Day ROAS: 21.57x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#4A6CF720;color:#4A6CF7;margin-right:4px;">Meta</span>CS | Cold/Warm | Purchases | Q4 Test Arena | ABO: £256 spent (1% of total) -- +£31 vs £225 daily avg | Day ROAS: 3.91x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#8B5CF620;color:#8B5CF6;margin-right:4px;">Google</span>CS | Performance Max | All Products Post Rebrand: £1,035 spent (2% of total) -- +£30 vs £1,005 daily avg | Day ROAS: 2.58x</div></div><div style="margin-bottom:12px;"><div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">Why this likely happened</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);margin-bottom:4px;">52% of revenue came from Google.</div></div><div style="display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:6px;background:#88815;"><span style="color:#888;font-weight:700;font-size:0.8rem;white-space:nowrap;">&#9654; HOLD</span><span style="font-size:0.82rem;line-height:1.5;">Positive revenue spike. Check which product or campaign drove it.</span></div></div><div class="card" style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px;"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="dir-badge dir-up">&#9650; SPEND UP</span><span style="font-size:0.6rem;font-weight:700;padding:2px 7px;border-radius:3px;background:#8B5CF625;color:#8B5CF6;">TREND (5d)</span><span style="font-weight:700;font-size:0.95rem;">Friday 11 Dec</span></div><div style="font-size:0.8rem;color:var(--text-secondary);">£9,172 vs £3,321 30d avg (Meta) (+176% above)</div></div><div style="margin-bottom:12px;"><div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">Platform split</div><div style="display:flex;gap:3px;height:22px;border-radius:4px;overflow:hidden;margin-bottom:4px;"><div style="width:64%;background:#4A6CF7;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:600;color:#fff;">Meta 64%</div><div style="width:36%;background:#8B5CF6;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:600;color:#fff;">Google 36%</div></div><div style="font-size:0.78rem;color:var(--text-secondary);">Meta: £5,884 | Google: £3,288 | vs 30d daily avg: <span class="positive">+55%</span></div></div><div style="margin-bottom:12px;"><div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">Top campaign contributors</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#8B5CF620;color:#8B5CF6;margin-right:4px;">Google</span>CS | Shopping | High | All Products 25: £1,375 spent (15% of total) -- £-768 vs £2,143 daily avg | Day ROAS: 2.94x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#4A6CF720;color:#4A6CF7;margin-right:4px;">Meta</span>CS | Cold/Warm/Hot | Purchases | Post Rebrand | Evergreen: £5,496 spent (60% of total) -- +£475 vs £5,022 daily avg | Day ROAS: 2.35x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#8B5CF620;color:#8B5CF6;margin-right:4px;">Google</span>CS | Performance Max | All Products Post Rebrand: £910 spent (10% of total) -- £-94 vs £1,005 daily avg | Day ROAS: 3.47x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#4A6CF720;color:#4A6CF7;margin-right:4px;">Meta</span>CS | Cold/Warm | Purchases | Q4 Test Arena | ABO: £189 spent (2% of total) -- £-36 vs £225 daily avg | Day ROAS: 5.97x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#4A6CF720;color:#4A6CF7;margin-right:4px;">Meta</span>CS | Cold/Warm | Purchases | Build Your Drawer | ABO: £181 spent (2% of total) -- £-27 vs £208 daily avg | Day ROAS: 4.70x</div></div><div style="display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:6px;background:#34D39915;"><span style="color:#34D399;font-weight:700;font-size:0.8rem;white-space:nowrap;">&#9650; SCALE</span><span style="font-size:0.82rem;line-height:1.5;">Day ROAS was 3.21x. Consider increasing budgets on top performers.</span></div></div><div class="card" style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px;"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="dir-badge dir-up">&#9650; SPEND UP</span><span style="font-size:0.6rem;font-weight:700;padding:2px 7px;border-radius:3px;background:#8B5CF625;color:#8B5CF6;">TREND (5d)</span><span style="font-weight:700;font-size:0.95rem;">Saturday 12 Dec</span></div><div style="font-size:0.8rem;color:var(--text-secondary);">£10,415 vs £2,613 30d avg (Google) (+299% above)</div></div><div style="margin-bottom:12px;"><div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">Platform split</div><div style="display:flex;gap:3px;height:22px;border-radius:4px;overflow:hidden;margin-bottom:4px;"><div style="width:56%;background:#4A6CF7;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:600;color:#fff;">Meta 56%</div><div style="width:44%;background:#8B5CF6;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:600;color:#fff;">Google 44%</div></div><div style="font-size:0.78rem;color:var(--text-secondary);">Meta: £5,796 | Google: £4,619 | vs 30d daily avg: <span class="positive">+76%</span></div></div><div style="margin-bottom:12px;"><div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">Top campaign contributors</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#8B5CF620;color:#8B5CF6;margin-right:4px;">Google</span>CS | Performance Max | All Products Post Rebrand: £1,548 spent (15% of total) -- +£543 vs £1,005 daily avg | Day ROAS: 1.81x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#4A6CF720;color:#4A6CF7;margin-right:4px;">Meta</span>CS | Cold/Warm/Hot | Purchases | Post Rebrand | Evergreen: £5,371 spent (52% of total) -- +£350 vs £5,022 daily avg | Day ROAS: 2.69x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#8B5CF620;color:#8B5CF6;margin-right:4px;">Google</span>CS | Shopping | High | All Products 25: £2,102 spent (20% of total) -- £-41 vs £2,143 daily avg | Day ROAS: 2.53x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#8B5CF620;color:#8B5CF6;margin-right:4px;">Google</span>CS | Search | Brand: £325 spent (3% of total) -- £-26 vs £351 daily avg | Day ROAS: 18.29x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#4A6CF720;color:#4A6CF7;margin-right:4px;">Meta</span>CS | Cold/Warm | Purchases | Q4 Test Arena | ABO: £206 spent (2% of total) -- £-19 vs £225 daily avg | Day ROAS: 3.45x</div></div><div style="margin-bottom:12px;"><div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">Why this likely happened</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);margin-bottom:4px;">"CS | Performance Max | All Products Post Rebrand" (Google) spent £1,548 vs £1,005 daily avg.</div></div><div style="display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:6px;background:#34D39915;"><span style="color:#34D399;font-weight:700;font-size:0.8rem;white-space:nowrap;">&#9650; SCALE</span><span style="font-size:0.82rem;line-height:1.5;">Day ROAS was 3.01x. Consider increasing budgets on top performers.</span></div></div><div class="card" style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px;"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="dir-badge dir-up">&#9650; SPEND UP</span><span style="font-size:0.6rem;font-weight:700;padding:2px 7px;border-radius:3px;background:#8B5CF625;color:#8B5CF6;">TREND (5d)</span><span style="font-weight:700;font-size:0.95rem;">Thursday 10 Dec</span></div><div style="font-size:0.8rem;color:var(--text-secondary);">£9,220 vs £3,321 30d avg (Meta) (+178% above)</div></div><div style="margin-bottom:12px;"><div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">Platform split</div><div style="display:flex;gap:3px;height:22px;border-radius:4px;overflow:hidden;margin-bottom:4px;"><div style="width:61%;background:#4A6CF7;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:600;color:#fff;">Meta 61%</div><div style="width:39%;background:#8B5CF6;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:600;color:#fff;">Google 39%</div></div><div style="font-size:0.78rem;color:var(--text-secondary);">Meta: £5,616 | Google: £3,604 | vs 30d daily avg: <span class="positive">+55%</span></div></div><div style="margin-bottom:12px;"><div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">Top campaign contributors</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#8B5CF620;color:#8B5CF6;margin-right:4px;">Google</span>CS | Shopping | High | All Products 25: £1,664 spent (18% of total) -- £-479 vs £2,143 daily avg | Day ROAS: 3.44x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#4A6CF720;color:#4A6CF7;margin-right:4px;">Meta</span>CS | Cold/Warm/Hot | Purchases | Post Rebrand | Evergreen: £5,118 spent (56% of total) -- +£97 vs £5,022 daily avg | Day ROAS: 2.83x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#8B5CF620;color:#8B5CF6;margin-right:4px;">Google</span>CS | Performance Max | All Products Post Rebrand: £963 spent (10% of total) -- £-41 vs £1,005 daily avg | Day ROAS: 4.10x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#8B5CF620;color:#8B5CF6;margin-right:4px;">Google</span>CS | Search | Brand: £312 spent (3% of total) -- £-39 vs £351 daily avg | Day ROAS: 17.19x</div><div style="font-size:0.82rem;line-height:1.6;padding-left:12px;border-left:2px solid var(--card-border);"><span style="font-size:0.6rem;font-weight:600;padding:1px 5px;border-radius:2px;background:#4A6CF720;color:#4A6CF7;margin-right:4px;">Meta</span>CS | Cold/Warm | Purchases | Q4 Test Arena | ABO: £248 spent (3% of total) -- +£23 vs £225 daily avg | Day ROAS: 2.99x</div></div><div style="display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:6px;background:#34D39915;"><span style="color:#34D399;font-weight:700;font-size:0.8rem;white-space:nowrap;">&#9650; SCALE</span><span style="font-size:0.82rem;line-height:1.5;">Day ROAS was 3.46x. Consider increasing budgets on top performers.</span></div></div><div class="section-label">Trends</div><h2>Trend watch</h2><p class="section-desc">Rolling trends across key metrics. Compared to 6-week rolling average.</p><div class="card"><div class="trend-grid"><div class="trend-item">
+      <div class="trend-label">Revenue</div>
+      <div class="trend-value">£246,425</div>
+      <div class="trend-avg">Avg: £121,099</div>
+      <div class="trend-meta"><span class="dir-badge dir-up">&#9650; UP</span></div>
+      <svg width="150" height="36" class="sparkline-wrap"><polyline points="2.0,34.0 26.3,30.3 50.7,28.3 75.0,25.2 99.3,3.3 123.7,9.4 148.0,2.0" fill="none" stroke="#34D399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="148.0" cy="2.0" r="2.5" fill="#34D399"/></svg>
+    </div><div class="trend-item">
+      <div class="trend-label">Orders</div>
+      <div class="trend-value">5,068</div>
+      <div class="trend-avg">Avg: 2,246.625</div>
+      <div class="trend-meta"><span class="dir-badge dir-up">&#9650; UP</span></div>
+      <svg width="150" height="36" class="sparkline-wrap"><polyline points="2.0,34.0 26.3,31.1 50.7,29.3 75.0,26.9 99.3,8.1 123.7,11.1 148.0,2.0" fill="none" stroke="#34D399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="148.0" cy="2.0" r="2.5" fill="#34D399"/></svg>
+    </div><div class="trend-item">
+      <div class="trend-label">AOV</div>
+      <div class="trend-value">£48.62</div>
+      <div class="trend-avg">Avg: £54.05</div>
+      <div class="trend-meta"><span class="dir-badge dir-down">&#9660; DOWN</span><span class="streak-badge">3w streak</span></div>
+      <svg width="150" height="36" class="sparkline-wrap"><polyline points="2.0,8.3 26.3,4.3 50.7,6.3 75.0,2.0 99.3,5.3 123.7,21.1 148.0,34.0" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="148.0" cy="34.0" r="2.5" fill="#888"/></svg>
+    </div><div class="trend-item">
+      <div class="trend-label">Total Spend</div>
+      <div class="trend-value">£67,435</div>
+      <div class="trend-avg">Avg: £30,839</div>
+      <div class="trend-meta"><span class="dir-badge dir-up">&#9650; UP</span><span class="streak-badge">8w streak</span></div>
+      <svg width="150" height="36" class="sparkline-wrap"><polyline points="2.0,34.0 26.3,31.7 50.7,29.4 75.0,26.9 99.3,10.6 123.7,9.5 148.0,2.0" fill="none" stroke="#34D399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="148.0" cy="2.0" r="2.5" fill="#34D399"/></svg>
+    </div><div class="trend-item">
+      <div class="trend-label">Blended ROAS</div>
+      <div class="trend-value">3.65x</div>
+      <div class="trend-avg">Avg: 3.92x</div>
+      <div class="trend-meta"><span class="dir-badge dir-down">&#9660; DOWN</span></div>
+      <svg width="150" height="36" class="sparkline-wrap"><polyline points="2.0,34.0 26.3,21.1 50.7,24.1 75.0,21.0 99.3,2.0 123.7,31.2 148.0,31.2" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="148.0" cy="31.2" r="2.5" fill="#888"/></svg>
+    </div><div class="trend-item">
+      <div class="trend-label">Meta Spend</div>
+      <div class="trend-value">£38,319</div>
+      <div class="trend-avg">Avg: £16,908</div>
+      <div class="trend-meta"><span class="dir-badge dir-up">&#9650; UP</span></div>
+      <svg width="150" height="36" class="sparkline-wrap"><polyline points="2.0,34.0 26.3,32.6 50.7,31.7 75.0,28.9 99.3,8.8 123.7,9.1 148.0,2.0" fill="none" stroke="#34D399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="148.0" cy="2.0" r="2.5" fill="#34D399"/></svg>
+    </div><div class="trend-item">
+      <div class="trend-label">Meta ROAS (as reported by Meta)</div>
+      <div class="trend-value">2.87x</div>
+      <div class="trend-avg">Avg: 3.06x</div>
+      <div class="trend-meta"><span class="dir-badge dir-down">&#9660; DOWN</span></div>
+      <svg width="150" height="36" class="sparkline-wrap"><polyline points="2.0,16.7 26.3,10.8 50.7,2.0 75.0,34.0 99.3,5.8 123.7,32.4 148.0,19.5" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="148.0" cy="19.5" r="2.5" fill="#888"/></svg>
+    </div><div class="trend-item">
+      <div class="trend-label">Meta CPC</div>
+      <div class="trend-value">£0.87</div>
+      <div class="trend-avg">Avg: £0.82</div>
+      <div class="trend-meta"><span class="dir-badge dir-up">&#9650; UP</span><span class="streak-badge">2w streak</span></div>
+      <svg width="150" height="36" class="sparkline-wrap"><polyline points="2.0,34.0 26.3,32.5 50.7,29.1 75.0,23.6 99.3,2.0 123.7,16.0 148.0,24.7" fill="none" stroke="#34D399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="148.0" cy="24.7" r="2.5" fill="#34D399"/></svg>
+    </div></div></div><div class="section-label">Channel Mix</div><h2>Channel x revenue daily mix</h2><p class="section-desc">Side-by-side daily view of platform spend and revenue type. Use this to spot drift between what platforms claim and what shows up in Shopify.</p><div class="card"><div class="table-wrapper"><table><thead><tr><th>Date</th><th class="text-right">Meta spend</th><th class="text-right">Google spend</th><th class="text-right">Klaviyo attrib rev</th><th class="text-right">NC rev</th><th class="text-right">Returning rev</th><th class="text-right">Total rev</th><th class="text-right">Blended ROAS</th></tr></thead><tbody><tr><td>Mon 16 Nov</td><td class="text-right">£1,838</td><td class="text-right">£2,190</td><td class="text-right">£3,107</td><td class="text-right">£9,701</td><td class="text-right">£3,910</td><td class="text-right val-blue">£13,611</td><td class="text-right val-cyan">3.38x</td></tr><tr><td>Tue 17 Nov</td><td class="text-right">£2,115</td><td class="text-right">£2,205</td><td class="text-right">£6,692</td><td class="text-right">£8,643</td><td class="text-right">£4,837</td><td class="text-right val-blue">£13,481</td><td class="text-right val-cyan">3.12x</td></tr><tr><td>Wed 18 Nov</td><td class="text-right">£2,374</td><td class="text-right">£2,054</td><td class="text-right">£2,416</td><td class="text-right">£7,486</td><td class="text-right">£2,804</td><td class="text-right val-blue">£10,290</td><td class="text-right val-cyan">2.32x</td></tr><tr><td>Thu 19 Nov</td><td class="text-right">£2,481</td><td class="text-right">£2,072</td><td class="text-right">£5,188</td><td class="text-right">£8,924</td><td class="text-right">£4,701</td><td class="text-right val-blue">£13,626</td><td class="text-right val-cyan">2.99x</td></tr><tr><td>Fri 20 Nov</td><td class="text-right">£2,406</td><td class="text-right">£1,843</td><td class="text-right">£21,646</td><td class="text-right">£13,102</td><td class="text-right">£14,436</td><td class="text-right val-blue">£27,538</td><td class="text-right val-cyan">6.48x</td></tr><tr><td>Sat 21 Nov</td><td class="text-right">£2,420</td><td class="text-right">£2,017</td><td class="text-right">£7,752</td><td class="text-right">£11,259</td><td class="text-right">£7,984</td><td class="text-right val-blue">£19,243</td><td class="text-right val-cyan">4.34x</td></tr><tr><td>Sun 22 Nov</td><td class="text-right">£2,611</td><td class="text-right">£2,514</td><td class="text-right">£10,938</td><td class="text-right">£15,329</td><td class="text-right">£8,377</td><td class="text-right val-blue">£23,706</td><td class="text-right val-cyan">4.63x</td></tr><tr><td>Mon 23 Nov</td><td class="text-right">£3,559</td><td class="text-right">£2,475</td><td class="text-right">£10,588</td><td class="text-right">£19,428</td><td class="text-right">£10,253</td><td class="text-right val-blue">£29,681</td><td class="text-right val-cyan">4.92x</td></tr><tr><td>Tue 24 Nov</td><td class="text-right">£3,799</td><td class="text-right">£2,410</td><td class="text-right">£2,203</td><td class="text-right">£15,323</td><td class="text-right">£7,933</td><td class="text-right val-blue">£23,256</td><td class="text-right val-cyan">3.75x</td></tr><tr><td>Wed 25 Nov</td><td class="text-right">£3,880</td><td class="text-right">£2,655</td><td class="text-right">£13,261</td><td class="text-right">£18,831</td><td class="text-right">£8,653</td><td class="text-right val-blue">£27,484</td><td class="text-right val-cyan">4.21x</td></tr><tr><td>Thu 26 Nov</td><td class="text-right">£3,767</td><td class="text-right">£2,999</td><td class="text-right">£2,741</td><td class="text-right">£19,676</td><td class="text-right">£6,380</td><td class="text-right val-blue">£26,056</td><td class="text-right val-cyan">3.85x</td></tr><tr><td>Fri 27 Nov</td><td class="text-right">£6,911</td><td class="text-right">£4,036</td><td class="text-right">£21,759</td><td class="text-right">£35,025</td><td class="text-right">£16,588</td><td class="text-right val-blue">£51,613</td><td class="text-right val-cyan">4.71x</td></tr><tr><td>Sat 28 Nov</td><td class="text-right">£4,211</td><td class="text-right">£3,874</td><td class="text-right">£3,221</td><td class="text-right">£25,569</td><td class="text-right">£9,611</td><td class="text-right val-blue">£35,179</td><td class="text-right val-cyan">4.35x</td></tr><tr><td>Sun 29 Nov</td><td class="text-right">£6,646</td><td class="text-right">£3,675</td><td class="text-right">£13,266</td><td class="text-right">£32,497</td><td class="text-right">£13,511</td><td class="text-right val-blue">£46,008</td><td class="text-right val-cyan">4.46x</td></tr><tr><td>Mon 30 Nov</td><td class="text-right">£6,705</td><td class="text-right">£3,129</td><td class="text-right">£8,804</td><td class="text-right">£31,424</td><td class="text-right">£13,094</td><td class="text-right val-blue">£44,518</td><td class="text-right val-cyan">4.53x</td></tr><tr><td>Tue 1 Dec</td><td class="text-right">£6,247</td><td class="text-right">£3,598</td><td class="text-right">£16,575</td><td class="text-right">£23,635</td><td class="text-right">£11,811</td><td class="text-right val-blue">£35,446</td><td class="text-right val-cyan">3.60x</td></tr><tr><td>Wed 2 Dec</td><td class="text-right">£2,882</td><td class="text-right">£3,414</td><td class="text-right">£2,387</td><td class="text-right">£17,100</td><td class="text-right">£5,380</td><td class="text-right val-blue">£22,480</td><td class="text-right val-cyan">3.57x</td></tr><tr><td>Thu 3 Dec</td><td class="text-right">£3,402</td><td class="text-right">£3,013</td><td class="text-right">£8,336</td><td class="text-right">£18,090</td><td class="text-right">£6,244</td><td class="text-right val-blue">£24,333</td><td class="text-right val-cyan">3.79x</td></tr><tr><td>Fri 4 Dec</td><td class="text-right">£3,707</td><td class="text-right">£3,133</td><td class="text-right">£2,327</td><td class="text-right">£16,767</td><td class="text-right">£2,967</td><td class="text-right val-blue">£19,734</td><td class="text-right val-cyan">2.89x</td></tr><tr><td>Sat 5 Dec</td><td class="text-right">£4,217</td><td class="text-right">£3,752</td><td class="text-right">£2,379</td><td class="text-right">£18,686</td><td class="text-right">£4,996</td><td class="text-right val-blue">£23,681</td><td class="text-right val-cyan">2.97x</td></tr><tr><td>Sun 6 Dec</td><td class="text-right">£5,339</td><td class="text-right">£4,006</td><td class="text-right">£8,293</td><td class="text-right">£26,665</td><td class="text-right">£8,058</td><td class="text-right val-blue">£34,723</td><td class="text-right val-cyan">3.72x</td></tr><tr><td>Mon 7 Dec</td><td class="text-right">£4,692</td><td class="text-right">£4,280</td><td class="text-right">£3,043</td><td class="text-right">£24,187</td><td class="text-right">£5,038</td><td class="text-right val-blue">£29,225</td><td class="text-right val-cyan">3.26x</td></tr><tr><td>Tue 8 Dec</td><td class="text-right">£4,381</td><td class="text-right">£3,854</td><td class="text-right">£12,253</td><td class="text-right">£24,897</td><td class="text-right">£7,468</td><td class="text-right val-blue">£32,365</td><td class="text-right val-cyan">3.93x</td></tr><tr><td>Wed 9 Dec</td><td class="text-right">£5,109</td><td class="text-right">£3,843</td><td class="text-right">£2,999</td><td class="text-right">£26,605</td><td class="text-right">£7,095</td><td class="text-right val-blue">£33,700</td><td class="text-right val-cyan">3.76x</td></tr><tr><td>Thu 10 Dec</td><td class="text-right">£5,616</td><td class="text-right">£3,604</td><td class="text-right">£7,391</td><td class="text-right">£29,518</td><td class="text-right">£5,823</td><td class="text-right val-blue">£35,342</td><td class="text-right val-cyan">3.83x</td></tr><tr><td>Fri 11 Dec</td><td class="text-right">£5,884</td><td class="text-right">£3,288</td><td class="text-right">£7,693</td><td class="text-right">£26,029</td><td class="text-right">£6,738</td><td class="text-right val-blue">£32,766</td><td class="text-right val-cyan">3.57x</td></tr><tr><td>Sat 12 Dec</td><td class="text-right">£5,796</td><td class="text-right">£4,619</td><td class="text-right">£2,241</td><td class="text-right">£30,594</td><td class="text-right">£7,317</td><td class="text-right val-blue">£37,911</td><td class="text-right val-cyan">3.64x</td></tr><tr><td>Sun 13 Dec</td><td class="text-right">£6,841</td><td class="text-right">£5,629</td><td class="text-right">£3,654</td><td class="text-right">£37,176</td><td class="text-right">£8,248</td><td class="text-right val-blue">£45,424</td><td class="text-right val-cyan">3.64x</td></tr><tr style="font-weight:700;border-top:2px solid var(--divider);"><td>Total</td><td class="text-right">£119,836</td><td class="text-right">£90,181</td><td class="text-right">£213,154</td><td class="text-right">£592,169</td><td class="text-right">£220,253</td><td class="text-right val-blue">£812,421</td><td class="text-right val-cyan">3.87x</td></tr></tbody></table></div></div><div class="section-label">Year-over-Year</div><h2>YoY comparison</h2><p class="section-desc">Current week vs same week last year (8 Dec 2025 - 14 Dec 2025).</p><div class="card"><table><thead><tr><th>Metric</th><th class="text-right">This week</th><th class="text-right">Last year</th><th class="text-right">Change</th></tr></thead><tbody><tr><td>Revenue</td><td class="text-right">£246,425</td><td class="text-right" style="color:var(--text-secondary)">£110,269</td><td class="text-right"><span class="yoy-better">+123.5%</span></td></tr><tr><td>Orders</td><td class="text-right">5068</td><td class="text-right" style="color:var(--text-secondary)">2527</td><td class="text-right"><span class="yoy-better">+100.6%</span></td></tr><tr><td>AOV</td><td class="text-right">£48.62</td><td class="text-right" style="color:var(--text-secondary)">£43.64</td><td class="text-right"><span class="yoy-better">+11.4%</span></td></tr><tr><td>Total Spend</td><td class="text-right">£67,435</td><td class="text-right" style="color:var(--text-secondary)">£33,542</td><td class="text-right"><span class="yoy-better">+101.0%</span></td></tr><tr><td>Blended ROAS</td><td class="text-right">3.65x</td><td class="text-right" style="color:var(--text-secondary)">3.29x</td><td class="text-right"><span class="yoy-better">+11.2%</span></td></tr><tr><td>Meta Spend</td><td class="text-right">£38,319</td><td class="text-right" style="color:var(--text-secondary)">£8,354</td><td class="text-right"><span class="yoy-better">+358.7%</span></td></tr><tr><td>Meta ROAS (as reported by Meta)</td><td class="text-right">2.87x</td><td class="text-right" style="color:var(--text-secondary)">2.71x</td><td class="text-right"><span class="yoy-better">+5.8%</span></td></tr><tr><td>Google Spend</td><td class="text-right">£29,117</td><td class="text-right" style="color:var(--text-secondary)">£25,188</td><td class="text-right"><span class="yoy-better">+15.6%</span></td></tr><tr><td>Google ROAS (as reported by Google)</td><td class="text-right">3.88x</td><td class="text-right" style="color:var(--text-secondary)">2.46x</td><td class="text-right"><span class="yoy-better">+57.8%</span></td></tr></tbody></table></div><div class="section-label">Analysis</div><h2>Key findings</h2>
+<p class="section-desc">Automated analysis of this week's performance. Items flagged for attention based on WoW changes and performance thresholds.</p>
+<div class="card"><div class="insight-item">
+      <span class="badge badge-green" style="min-width:fit-content;">Revenue</span>
+      <span class="insight-text">Store revenue up +20.4% WoW (£246,425 vs £204,683).</span>
+    </div><div class="insight-item">
+      <span class="badge badge-green" style="min-width:fit-content;">Product Growth</span>
+      <span class="insight-text">The Merino Wool Bed Socks Gift Set Two revenue up +72.7% (£6,239 vs £3,614).</span>
+    </div><div class="insight-item">
+      <span class="badge badge-green" style="min-width:fit-content;">Product Growth</span>
+      <span class="insight-text">The Merino Set - Blues and Greens revenue up +57.5% (£5,103 vs £3,240).</span>
+    </div><div class="insight-item">
+      <span class="badge badge-green" style="min-width:fit-content;">Product Growth</span>
+      <span class="insight-text">The Ultra Soft Alpaca Ribbed Set Three revenue up +73.4% (£2,842 vs £1,639).</span>
+    </div><div class="insight-item">
+      <span class="badge badge-green" style="min-width:fit-content;">Category</span>
+      <span class="insight-text">Other category up +40.1% (£1,789 vs £1,277).</span>
+    </div><div class="insight-item">
+      <span class="badge badge-green" style="min-width:fit-content;">Category</span>
+      <span class="insight-text">Ultra Soft - plain bed category up +36.4% (£11,514 vs £8,441).</span>
+    </div><div class="insight-item">
+      <span class="badge badge-green" style="min-width:fit-content;">Category</span>
+      <span class="insight-text">Ultra Soft - ribbed bed category up +29.7% (£29,010 vs £22,375).</span>
+    </div><div class="insight-item">
+      <span class="badge badge-green" style="min-width:fit-content;">Meta Ad</span>
+      <span class="insight-text">Ad 488 | Image | Bed Socks | Q4 2026 | Customer Review with Text Overlay | No Offer | SN4-B Clare M Alpaca Bed Socks delivering 3.12x ROAS on £2,419 spend (145 purchases).</span>
+    </div><div class="insight-item">
+      <span class="badge badge-green" style="min-width:fit-content;">Meta Ad</span>
+      <span class="insight-text">Ad 629 | GIF | Gift Sets | Christmas 2026 | Lifestyle Slideshow | No Offer | GIF5 Sparklers delivering 3.47x ROAS on £1,228 spend (90 purchases).</span>
+    </div><div class="insight-item">
+      <span class="badge badge-green" style="min-width:fit-content;">Meta Ad</span>
+      <span class="insight-text">Ad 531 | Video | All Products | Q4 2026 | Brand Film | No Offer | Make Your Day delivering 3.57x ROAS on £1,078 spend (71 purchases).</span>
+    </div><div class="insight-item">
+      <span class="badge badge-green" style="min-width:fit-content;">Meta Ad Shift</span>
+      <span class="insight-text">Ad 511 | Image | All Products | Q4 Test Reviews | Customer Review with Text Overlay | No Offer | RV1-C Megan ROAS improved from 1.18x to 4.33x WoW.</span>
+    </div><div class="insight-item">
+      <span class="badge badge-green" style="min-width:fit-content;">Meta Campaign</span>
+      <span class="insight-text">CS | Cold/Warm | Purchases | Q4 Test Arena | ABO ROAS up from 2.78x to 3.66x. Spend: £1,576.</span>
+    </div><div class="insight-item">
+      <span class="badge badge-green" style="min-width:fit-content;">Meta Campaign</span>
+      <span class="insight-text">CS | Cold/Warm | Purchases | Build Your Drawer | ABO ROAS up from 1.89x to 2.47x. Spend: £1,454.</span>
+    </div><div class="insight-item">
+      <span class="badge badge-green" style="min-width:fit-content;">Google Ad Group</span>
+      <span class="insight-text">Alpaca Socks ROAS improved from 1.70x to 2.87x.</span>
+    </div><div class="insight-item">
+      <span class="badge badge-green" style="min-width:fit-content;">Google Ad Group</span>
+      <span class="insight-text">Wool ROAS improved from 2.01x to 3.68x.</span>
+    </div></div><div class="section-label">Efficiency</div><h2>Conversion rates</h2><p class="section-desc">Daily conversion rates by platform (conversions / clicks).</p><div class="card"><svg width="100%" viewBox="0 0 720 240" style="max-width:720px;display:block;margin:0 auto;"><line x1="44" y1="20" x2="700" y2="20" stroke="rgba(255,255,255,0.06)" stroke-width="1"/><text x="38" y="23" fill="#666" font-size="9" text-anchor="end">12.7%</text><line x1="44" y1="67" x2="700" y2="67" stroke="rgba(255,255,255,0.06)" stroke-width="1"/><text x="38" y="70" fill="#666" font-size="9" text-anchor="end">10.4%</text><line x1="44" y1="114" x2="700" y2="114" stroke="rgba(255,255,255,0.06)" stroke-width="1"/><text x="38" y="117" fill="#666" font-size="9" text-anchor="end">8.2%</text><line x1="44" y1="161" x2="700" y2="161" stroke="rgba(255,255,255,0.06)" stroke-width="1"/><text x="38" y="164" fill="#666" font-size="9" text-anchor="end">6.0%</text><line x1="44" y1="208" x2="700" y2="208" stroke="rgba(255,255,255,0.06)" stroke-width="1"/><text x="38" y="211" fill="#666" font-size="9" text-anchor="end">3.8%</text><text x="44" y="236" fill="#666" font-size="9" text-anchor="middle">Mon</text><text x="153.33333333333331" y="236" fill="#666" font-size="9" text-anchor="middle">Tue</text><text x="262.66666666666663" y="236" fill="#666" font-size="9" text-anchor="middle">Wed</text><text x="372" y="236" fill="#666" font-size="9" text-anchor="middle">Thu</text><text x="481.3333333333333" y="236" fill="#666" font-size="9" text-anchor="middle">Fri</text><text x="590.6666666666667" y="236" fill="#666" font-size="9" text-anchor="middle">Sat</text><text x="700" y="236" fill="#666" font-size="9" text-anchor="middle">Sun</text><polyline points="44.0,191.8 153.3,185.8 262.7,185.6 372.0,182.6 481.3,197.4 590.7,187.1 700.0,177.0" fill="none" stroke="#4A6CF7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="700.0" cy="177.0" r="3" fill="#4A6CF7"/><polyline points="44.0,83.6 153.3,49.2 262.7,57.7 372.0,30.6 481.3,51.9 590.7,98.8 700.0,47.3" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="700.0" cy="47.3" r="3" fill="#8B5CF6"/><polyline points="44.0,151.3 153.3,137.6 262.7,143.2 372.0,136.6 481.3,154.8 590.7,156.2 700.0,134.1" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="700.0" cy="134.1" r="3" fill="#34D399"/></svg><div style="display:flex;gap:24px;justify-content:center;margin:12px 0 8px;"><div style="font-size:0.78rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#4A6CF7;margin-right:4px;vertical-align:middle;"></span>Meta: 4.78% <span class="positive">(+0.22pp)</span></div><div style="font-size:0.78rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#8B5CF6;margin-right:4px;vertical-align:middle;"></span>Google: 10.73% <span class="positive">(+0.74pp)</span></div><div style="font-size:0.78rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#34D399;margin-right:4px;vertical-align:middle;"></span>Blended: 6.76% <span class="positive">(+0.25pp)</span></div></div></div><div class="section-label">Product Intelligence</div><h2>Product mix shifts</h2><p class="section-desc">Product types that have shifted significantly vs rolling average share.</p><div class="card"><table><thead><tr><th>Product Type</th><th class="text-right">Current Share</th><th class="text-right">Avg Share</th><th class="text-right">Shift</th></tr></thead><tbody><tr><td>Merino</td><td class="text-right">22.0%</td><td class="text-right" style="color:var(--text-secondary)">35.8%</td><td class="text-right"><span class="negative">-13.8pp</span></td></tr><tr><td>Merino bed sock</td><td class="text-right">13.1%</td><td class="text-right" style="color:var(--text-secondary)">9.0%</td><td class="text-right"><span class="positive">+4.1pp</span></td></tr><tr><td>Ultra Soft - ribbed bed</td><td class="text-right">12.1%</td><td class="text-right" style="color:var(--text-secondary)">8.5%</td><td class="text-right"><span class="positive">+3.7pp</span></td></tr></tbody></table></div><div class="section-label">Platform Data</div><h2>Channel Performance</h2><div class="card"><table>
+      <thead><tr><th>Channel</th><th class="text-right">Spend</th><th class="text-right">Revenue</th><th class="text-right">ROAS</th><th class="text-right">Clicks</th><th class="text-right">CPC</th><th class="text-right">Spend &Delta;</th><th class="text-right">ROAS &Delta;</th></tr></thead><tbody><tr>
+    <td><span class="badge badge-blue">Meta</span></td>
+    <td class="text-right">£38,319</td>
+    <td class="text-right">£110,066</td>
+    <td class="text-right val-blue">2.87x</td>
+    <td class="text-right">43,878</td>
+    <td class="text-right">£0.87</td>
+    <td class="text-right"><span class="positive">+17.9%</span></td>
+    <td class="text-right"><span class="positive">+10.1%</span></td>
+  </tr><tr>
+    <td><span class="badge badge-violet">Google</span></td>
+    <td class="text-right">£29,117</td>
+    <td class="text-right">£113,040</td>
+    <td class="text-right val-blue">3.88x</td>
+    <td class="text-right">21,894</td>
+    <td class="text-right">£1.33</td>
+    <td class="text-right"><span class="positive">+21.1%</span></td>
+    <td class="text-right"><span class="positive">+7.7%</span></td>
+  </tr><tr style="font-weight:700; border-top:2px solid var(--divider);"><td>Total</td>
+        <td class="text-right">£67,435</td><td class="text-right">£223,106</td>
+        <td class="text-right val-blue">3.31x</td><td class="text-right">65,772</td>
+        <td class="text-right">£1.03</td>
+        <td class="text-right"><span class="positive">+19.3%</span></td>
+        <td class="text-right"><span class="positive">+9.1%</span></td></tr></tbody></table></div><div class="section-label">Customers</div><h2>New vs returning</h2><div class="card">
+      <div style="display:flex; gap:4px; height:28px; border-radius:6px; overflow:hidden; margin-bottom:16px;">
+        <div style="width:81.72849250197316%; background:var(--royal-blue); display:flex; align-items:center; justify-content:center; font-size:0.65rem; font-weight:600;">New 82%</div>
+        <div style="width:18.271507498026835%; background:var(--vivid-violet); display:flex; align-items:center; justify-content:center; font-size:0.65rem; font-weight:600;">Returning 18%</div>
+      </div>
+      <table><thead><tr><th>Segment</th><th class="text-right">Customers</th><th class="text-right">Cust &Delta;</th></tr></thead><tbody>
+        <tr><td><span class="badge badge-blue">New</span></td><td class="text-right">4142</td><td class="text-right"><span class="positive">+35.6%</span></td></tr>
+        <tr><td><span class="badge badge-violet">Returning</span></td><td class="text-right">926</td><td class="text-right"><span class="negative">−4.0%</span></td></tr>
+        <tr style="font-weight:700; border-top:2px solid var(--divider);"><td>Total</td><td class="text-right">5068</td><td class="text-right"><span class="positive">+26.1%</span></td></tr>
+      </tbody></table></div><div class="section-label">Product Breakdown</div>
+<h2>Sales by Product Type</h2>
+<p class="section-desc">7-day performance grouped by product type vs previous period.</p>
+<div class="card">
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="sortTable('product-type-table', 'revenue')">Total Sales</button>
+    <button class="tab-btn" onclick="sortTable('product-type-table', 'units')">Units Ordered</button>
+  </div>
+  <table id="product-type-table">
+    <thead><tr><th>Product Type</th><th class="text-right">Revenue</th><th class="text-right">Rev &Delta;</th><th class="text-right">Units</th><th class="text-right">Units &Delta;</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+<script>window['product-type-table_data'] = [{"name":"Other","revenue":1788.9199999999998,"units":490,"prevRevenue":1276.5900000000001,"prevUnits":348,"revenueDelta":40.132697263804324,"unitsDelta":40.804597701149426},{"name":"Merino - ribbed","revenue":31049.840000000004,"units":2207,"prevRevenue":29425.689999999995,"prevUnits":2084,"revenueDelta":5.519496739073949,"unitsDelta":5.902111324376199},{"name":"UK alpaca everyday","revenue":13481.15,"units":557,"prevRevenue":12481.180000000002,"prevUnits":514,"revenueDelta":8.011822600106699,"unitsDelta":8.365758754863812},{"name":"Bamboo","revenue":40804.38000000001,"units":2945,"prevRevenue":36075.740000000005,"prevUnits":2684,"revenueDelta":13.107534315304429,"unitsDelta":9.724292101341282},{"name":"Mohair","revenue":5544.99,"units":221,"prevRevenue":5397.7699999999995,"prevUnits":214,"revenueDelta":2.7274226208230488,"unitsDelta":3.2710280373831773},{"name":"Ultra Soft - everyday","revenue":9229.849999999999,"units":510,"prevRevenue":7425.889999999999,"prevUnits":411,"revenueDelta":24.292845706036573,"unitsDelta":24.087591240875913},{"name":"Merino","revenue":52621.62999999999,"units":2832,"prevRevenue":48804.23000000002,"prevUnits":2779,"revenueDelta":7.821862981958677,"unitsDelta":1.9071608492263403},{"name":"Merino bed sock","revenue":31379.14,"units":1307,"prevRevenue":28126.109999999993,"prevUnits":1267,"revenueDelta":11.565872422457307,"unitsDelta":3.1570639305445938},{"name":"Ultra Soft - plain bed","revenue":11514.010000000002,"units":423,"prevRevenue":8441.06,"prevUnits":327,"revenueDelta":36.40478802425291,"unitsDelta":29.357798165137616},{"name":"Ultra Soft - ribbed bed","revenue":29009.589999999997,"units":812,"prevRevenue":22374.8,"prevUnits":636,"revenueDelta":29.652957791801484,"unitsDelta":27.67295597484277},{"name":"Wool knee high","revenue":11108.77,"units":359,"prevRevenue":12295.52,"prevUnits":401,"revenueDelta":-9.651889468684528,"unitsDelta":-10.473815461346634},{"name":"Socks","revenue":1600,"units":12,"prevRevenue":2270,"prevUnits":16,"revenueDelta":-29.515418502202646,"unitsDelta":-25},{"name":"Gift Cards","revenue":90,"units":3,"prevRevenue":152,"prevUnits":2,"revenueDelta":-40.78947368421053,"unitsDelta":50}]; sortTable('product-type-table', 'revenue');</script>
+<h2>Sales by Product</h2>
+<p class="section-desc">7-day product performance vs previous period. Toggle between revenue and units ordered. Showing top 10 of 141.</p>
+<div class="card">
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="sortTable('product-table', 'revenue')">Total Sales</button>
+    <button class="tab-btn" onclick="sortTable('product-table', 'units')">Units Ordered</button>
+  </div>
+  <table id="product-table">
+    <thead><tr><th>Product</th><th class="text-right">Revenue</th><th class="text-right">Rev &Delta;</th><th class="text-right">Units</th><th class="text-right">Units &Delta;</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+<script>window['product-table_data'] = [{"name":"The Merino Wool Bed Socks Gift Set Two","revenue":6239.429999999999,"units":124,"prevRevenue":3613.65,"prevUnits":70,"revenueDelta":72.66282014030133,"unitsDelta":77.14285714285715},{"name":"The Merino Set - Pinks and Greys","revenue":5813.36,"units":128,"prevRevenue":4885.150000000001,"prevUnits":105,"revenueDelta":19.000644811315905,"unitsDelta":21.904761904761905},{"name":"The Merino Set - Blues and Greens","revenue":5103.41,"units":113,"prevRevenue":3240,"prevUnits":70,"revenueDelta":57.51265432098766,"unitsDelta":61.42857142857143},{"name":"The Merino Set - Classic","revenue":4580.33,"units":101,"prevRevenue":4928.65,"prevUnits":105,"revenueDelta":-7.067249652541766,"unitsDelta":-3.8095238095238098},{"name":"The Bamboo Set - Classic","revenue":4544.5,"units":151,"prevRevenue":3705.03,"prevUnits":118,"revenueDelta":22.657576321919116,"unitsDelta":27.966101694915253},{"name":"Postbox Red Merino Ribbed Calf Length Socks","revenue":4344.0599999999995,"units":308,"prevRevenue":3381.67,"prevUnits":240,"revenueDelta":28.459015811714313,"unitsDelta":28.333333333333332},{"name":"Postbox Red Merino Socks","revenue":3962.53,"units":328,"prevRevenue":3135.2799999999993,"prevUnits":259,"revenueDelta":26.385203235436745,"unitsDelta":26.640926640926644},{"name":"The Ultra Soft Alpaca Ribbed Gift Set Two","revenue":3839.68,"units":53,"prevRevenue":3430.66,"prevUnits":48,"revenueDelta":11.92248721820291,"unitsDelta":10.416666666666668},{"name":"The Bamboo Set - Everyday Mix","revenue":3735.01,"units":124,"prevRevenue":2581.71,"prevUnits":82,"revenueDelta":44.67194223983329,"unitsDelta":51.21951219512195},{"name":"The Merino Gift Set Two","revenue":3395.03,"units":47,"prevRevenue":2983.78,"prevUnits":40,"revenueDelta":13.782852623182674,"unitsDelta":17.5}]; sortTable('product-table', 'revenue');</script><h2>Meta Ads</h2><div class="card"><p class="section-desc">Top 20 of 130 active ads by spend. Grouped by campaign.</p>
+  <table><thead><tr><th>Ad</th><th class="text-right">Spend</th><th class="text-right">Revenue</th><th class="text-right">ROAS</th><th class="text-right">Purch</th><th class="text-right">CPC</th><th class="text-right">CTR</th></tr></thead><tbody><tr><td colspan="7" style="padding:12px 12px 6px; font-weight:700; font-size:0.75rem; color:var(--text-secondary); border-bottom:none;">CS | Cold/Warm/Hot | Purchases | Post Rebrand | Evergreen</td></tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 485 | Video | All Products | Q4 2026 | Founder Story | No Offer | Why I Started Pairs">Ad 485 | Video | All Products | Q4 2026 | Founder Story | No Offer | Why I Started Pairs</td>
+        <td class="text-right">£9,362</td>
+        <td class="text-right">£23,556</td>
+        <td class="text-right val-blue">2.52x <span class="val-green">(+0.43)</span></td>
+        <td class="text-right">454</td>
+        <td class="text-right">£0.70</td>
+        <td class="text-right">2.08%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 558 | Video | Bed Socks | Q4 2026 | UGC Video | No Offer | Alpaca at Home Alice">Ad 558 | Video | Bed Socks | Q4 2026 | UGC Video | No Offer | Alpaca at Home Alice</td>
+        <td class="text-right">£4,505</td>
+        <td class="text-right">£11,423</td>
+        <td class="text-right val-blue">2.54x <span class="val-muted">(-1.32)</span></td>
+        <td class="text-right">214</td>
+        <td class="text-right">£1.06</td>
+        <td class="text-right">1.40%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 264 | Video | All Products | Seasonal | Studio Lifestyle | No Offer | OG">Ad 264 | Video | All Products | Seasonal | Studio Lifestyle | No Offer | OG</td>
+        <td class="text-right">£3,505</td>
+        <td class="text-right">£9,489</td>
+        <td class="text-right val-blue">2.71x <span class="val-green">(+0.11)</span></td>
+        <td class="text-right">203</td>
+        <td class="text-right">£1.11</td>
+        <td class="text-right">0.89%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 488 | Image | Bed Socks | Q4 2026 | Customer Review with Text Overlay | No Offer | SN4-B Clare M Alpaca Bed Socks">Ad 488 | Image | Bed Socks | Q4 2026 | Customer Review with Text Overlay | No Offer | SN4-B Clare M Alpaca Bed Socks</td>
+        <td class="text-right">£2,419</td>
+        <td class="text-right">£7,542</td>
+        <td class="text-right val-blue">3.12x <span class="val-muted">(-0.39)</span></td>
+        <td class="text-right">145</td>
+        <td class="text-right">£0.53</td>
+        <td class="text-right">2.08%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 473 | Image | All Products | Autumn 2026 | Lifestyle with Text Overlay | No Offer | Lifes Little Luxuries">Ad 473 | Image | All Products | Autumn 2026 | Lifestyle with Text Overlay | No Offer | Lifes Little Luxuries</td>
+        <td class="text-right">£1,301</td>
+        <td class="text-right">£3,128</td>
+        <td class="text-right val-blue">2.40x <span class="val-green">(+0.78)</span></td>
+        <td class="text-right">68</td>
+        <td class="text-right">£0.78</td>
+        <td class="text-right">3.04%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 541 | Video | All Products | Q4 2026 | Brand Film | No Offer | Merino Everyday">Ad 541 | Video | All Products | Q4 2026 | Brand Film | No Offer | Merino Everyday</td>
+        <td class="text-right">£1,278</td>
+        <td class="text-right">£3,203</td>
+        <td class="text-right val-blue">2.51x <span class="val-muted">(-2.46)</span></td>
+        <td class="text-right">63</td>
+        <td class="text-right">£1.36</td>
+        <td class="text-right">1.53%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 631 | GIF | Gift Sets | Christmas 2026 | Lifestyle Slideshow | No Offer | GIF2 Sweet Shop">Ad 631 | GIF | Gift Sets | Christmas 2026 | Lifestyle Slideshow | No Offer | GIF2 Sweet Shop</td>
+        <td class="text-right">£1,269</td>
+        <td class="text-right">£2,976</td>
+        <td class="text-right val-blue">2.34x <span class="val-muted">(-2.13)</span></td>
+        <td class="text-right">64</td>
+        <td class="text-right">£1.62</td>
+        <td class="text-right">0.60%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 629 | GIF | Gift Sets | Christmas 2026 | Lifestyle Slideshow | No Offer | GIF5 Sparklers">Ad 629 | GIF | Gift Sets | Christmas 2026 | Lifestyle Slideshow | No Offer | GIF5 Sparklers</td>
+        <td class="text-right">£1,228</td>
+        <td class="text-right">£4,263</td>
+        <td class="text-right val-blue">3.47x <span class="val-green">(+1.36)</span></td>
+        <td class="text-right">90</td>
+        <td class="text-right">£2.62</td>
+        <td class="text-right">0.30%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 531 | Video | All Products | Q4 2026 | Brand Film | No Offer | Make Your Day">Ad 531 | Video | All Products | Q4 2026 | Brand Film | No Offer | Make Your Day</td>
+        <td class="text-right">£1,078</td>
+        <td class="text-right">£3,851</td>
+        <td class="text-right val-blue">3.57x <span class="val-green">(+0.21)</span></td>
+        <td class="text-right">71</td>
+        <td class="text-right">£0.89</td>
+        <td class="text-right">1.56%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 261 | Video | All Products | Seasonal | Studio Lifestyle | No Offer | OG">Ad 261 | Video | All Products | Seasonal | Studio Lifestyle | No Offer | OG</td>
+        <td class="text-right">£1,024</td>
+        <td class="text-right">£2,828</td>
+        <td class="text-right val-blue">2.76x <span class="val-muted">(-1.42)</span></td>
+        <td class="text-right">54</td>
+        <td class="text-right">£1.30</td>
+        <td class="text-right">1.32%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 619 | Image | Merino Ribbed | Ribbed Merino 2026 | Studio with Text Overlay | No Offer | ME1-B New Ribbed Merino">Ad 619 | Image | Merino Ribbed | Ribbed Merino 2026 | Studio with Text Overlay | No Offer | ME1-B New Ribbed Merino</td>
+        <td class="text-right">£949</td>
+        <td class="text-right">£3,246</td>
+        <td class="text-right val-blue">3.42x <span class="val-muted">(-0.63)</span></td>
+        <td class="text-right">61</td>
+        <td class="text-right">£0.95</td>
+        <td class="text-right">1.81%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 621 | Image | Gift Sets | Christmas 2026 | Studio with Text Overlay | No Offer | XM1-A The Original Gift">Ad 621 | Image | Gift Sets | Christmas 2026 | Studio with Text Overlay | No Offer | XM1-A The Original Gift</td>
+        <td class="text-right">£944</td>
+        <td class="text-right">£2,936</td>
+        <td class="text-right val-blue">3.11x <span class="val-green">(+0.62)</span></td>
+        <td class="text-right">55</td>
+        <td class="text-right">£1.15</td>
+        <td class="text-right">1.65%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 537 | GIF | All Products | Q4 2026 | Lifestyle Slideshow | No Offer | GIF3 Socks in Shoes Short">Ad 537 | GIF | All Products | Q4 2026 | Lifestyle Slideshow | No Offer | GIF3 Socks in Shoes Short</td>
+        <td class="text-right">£836</td>
+        <td class="text-right">£3,564</td>
+        <td class="text-right val-blue">4.26x <span class="val-green">(+0.56)</span></td>
+        <td class="text-right">54</td>
+        <td class="text-right">£1.42</td>
+        <td class="text-right">0.61%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 624 | Video | Gift Sets | Christmas 2026 | Lifestyle Video | No Offer | Wrapping Short">Ad 624 | Video | Gift Sets | Christmas 2026 | Lifestyle Video | No Offer | Wrapping Short</td>
+        <td class="text-right">£816</td>
+        <td class="text-right">£3,000</td>
+        <td class="text-right val-blue">3.68x <span class="val-green">(+2.88)</span></td>
+        <td class="text-right">50</td>
+        <td class="text-right">£1.52</td>
+        <td class="text-right">1.35%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 486 | Image | All Products | Q4 2026 | Press Quote with Text Overlay | No Offer | PR5-B The Guardian Correct Grey">Ad 486 | Image | All Products | Q4 2026 | Press Quote with Text Overlay | No Offer | PR5-B The Guardian Correct Grey</td>
+        <td class="text-right">£548</td>
+        <td class="text-right">£1,497</td>
+        <td class="text-right val-blue">2.73x <span class="val-muted">(-0.47)</span></td>
+        <td class="text-right">30</td>
+        <td class="text-right">£0.76</td>
+        <td class="text-right">1.67%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 552 | Video | All Products | Q4 2026 Men | UGC Video | No Offer | Colour Obviously Oliver">Ad 552 | Video | All Products | Q4 2026 Men | UGC Video | No Offer | Colour Obviously Oliver</td>
+        <td class="text-right">£500</td>
+        <td class="text-right">£1,433</td>
+        <td class="text-right val-blue">2.87x <span class="val-green">(+0.19)</span></td>
+        <td class="text-right">26</td>
+        <td class="text-right">£0.79</td>
+        <td class="text-right">1.38%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 254 | Image | All Products | Elevate Basics | Studio Lifestyle | No Offer | OG">Ad 254 | Image | All Products | Elevate Basics | Studio Lifestyle | No Offer | OG</td>
+        <td class="text-right">£424</td>
+        <td class="text-right">£922</td>
+        <td class="text-right val-blue">2.18x <span class="val-green">(+0.05)</span></td>
+        <td class="text-right">20</td>
+        <td class="text-right">£0.75</td>
+        <td class="text-right">2.10%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 487 | Image | All Products | Q4 2026 | Press Quote with Text Overlay | No Offer | PR3-C As Seen in Elle Red">Ad 487 | Image | All Products | Q4 2026 | Press Quote with Text Overlay | No Offer | PR3-C As Seen in Elle Red</td>
+        <td class="text-right">£412</td>
+        <td class="text-right">£1,594</td>
+        <td class="text-right val-blue">3.87x <span class="val-green">(+0.88)</span></td>
+        <td class="text-right">32</td>
+        <td class="text-right">£0.70</td>
+        <td class="text-right">1.93%</td>
+      </tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 521 | Image | All Products | Q4 2026 | Studio with Text Overlay | No Offer | BR2-A Find Your Pairs">Ad 521 | Image | All Products | Q4 2026 | Studio with Text Overlay | No Offer | BR2-A Find Your Pairs</td>
+        <td class="text-right">£394</td>
+        <td class="text-right">£1,189</td>
+        <td class="text-right val-blue">3.02x <span class="val-muted">(-1.49)</span></td>
+        <td class="text-right">24</td>
+        <td class="text-right">£0.42</td>
+        <td class="text-right">2.47%</td>
+      </tr><tr><td colspan="7" style="padding:12px 12px 6px; font-weight:700; font-size:0.75rem; color:var(--text-secondary); border-bottom:none;">CS | Cold/Warm | Purchases | Build Your Drawer | ABO</td></tr><tr>
+        <td style="padding-left:24px; max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Ad 494 | Video | Build Your Drawer | Build Your Drawer | UGC Lead Ad | BYD 3 Pairs | Emily BYD Silent">Ad 494 | Video | Build Your Drawer | Build Your Drawer | UGC Lead Ad | BYD 3 Pairs | Emily BYD Silent</td>
+        <td class="text-right">£1,222</td>
+        <td class="text-right">£2,920</td>
+        <td class="text-right val-blue">2.39x <span class="val-green">(+0.51)</span></td>
+        <td class="text-right">60</td>
+        <td class="text-right">£1.12</td>
+        <td class="text-right">1.84%</td>
+      </tr></tbody></table></div><h2>Google campaigns</h2><div class="card"><table><thead><tr><th>Campaign</th><th class="text-right">Spend</th><th class="text-right">Revenue</th><th class="text-right">ROAS</th><th class="text-right">Conv</th><th class="text-right">CPC</th><th class="text-right">CTR</th><th class="text-right">Spend &Delta;</th><th class="text-right">IS%</th><th class="text-right">Budget Lost</th><th class="text-right">Rank Lost</th></tr></thead><tbody><tr>
+      <td>CS | Shopping | High | All Products 25</td>
+      <td class="text-right">£15,001</td>
+      <td class="text-right">£37,747</td>
+      <td class="text-right val-blue">2.52x <span class="val-green">(+0.41)</span></td>
+      <td class="text-right">852</td>
+      <td class="text-right">£1.86</td>
+      <td class="text-right">0.91%</td>
+      <td class="text-right"><span class="positive">+14.2%</span></td>
+      <td class="text-right">77.7%</td><td class="text-right">2.5%</td><td class="text-right">19.8%</td>
+    </tr><tr>
+      <td>CS | Performance Max | All Products Post Rebrand</td>
+      <td class="text-right">£7,033</td>
+      <td class="text-right">£20,923</td>
+      <td class="text-right val-blue">2.97x <span class="val-green">(+0.32)</span></td>
+      <td class="text-right">427</td>
+      <td class="text-right">£1.17</td>
+      <td class="text-right">1.55%</td>
+      <td class="text-right"><span class="positive">+40.5%</span></td>
+      <td class="text-right">24.5%</td><td class="text-right">8.6%</td><td class="text-right">66.8%</td>
+    </tr><tr>
+      <td>CS | Search | All Fibres</td>
+      <td class="text-right">£4,626</td>
+      <td class="text-right">£9,124</td>
+      <td class="text-right val-blue">1.97x <span class="val-green">(+0.00)</span></td>
+      <td class="text-right">199</td>
+      <td class="text-right">£1.58</td>
+      <td class="text-right">5.37%</td>
+      <td class="text-right"><span class="positive">+24.2%</span></td>
+      <td class="text-right">14.5%</td><td class="text-right">33.3%</td><td class="text-right">52.2%</td>
+    </tr><tr>
+      <td>CS | Search | Brand</td>
+      <td class="text-right">£2,456</td>
+      <td class="text-right">£45,246</td>
+      <td class="text-right val-blue">18.42x <span class="val-green">(+0.77)</span></td>
+      <td class="text-right">871</td>
+      <td class="text-right">£0.50</td>
+      <td class="text-right">37.41%</td>
+      <td class="text-right"><span class="positive">+13.1%</span></td>
+      <td class="text-right">98.7%</td><td class="text-right">0.0%</td><td class="text-right">1.3%</td>
+    </tr><tr style="font-weight:700; border-top:2px solid var(--divider);">
+    <td>Total</td>
+    <td class="text-right">£29,117</td>
+    <td class="text-right">£113,040</td>
+    <td class="text-right val-blue">3.88x</td>
+    <td class="text-right">2348.333333</td>
+    <td class="text-right">£1.33</td>
+    <td class="text-right">1.64%</td>
+    <td class="text-right"><span class="positive">+21.1%</span></td>
+    <td></td><td></td><td></td>
+  </tr></tbody></table></div><h2>Google Shopping products</h2><p class="section-desc">Top 5 by spend.</p><div class="card"><p class="section-desc">Top 5 of 5 shopping products by spend.</p>
+  <table><thead><tr><th>Product</th><th class="text-right">Spend</th><th class="text-right">Revenue</th><th class="text-right">ROAS</th><th class="text-right">Conv</th><th class="text-right">Clicks</th><th class="text-right">Spend &Delta;</th><th class="text-right">Rev &Delta;</th><th class="text-right">ROAS &Delta;</th></tr></thead><tbody><tr>
+    <td style="max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Merino Bed Socks Three Pairs | Pairs Socks">Merino Bed Socks Three Pairs | Pairs Socks</td>
+    <td class="text-right">£1,998</td>
+    <td class="text-right">£4,810</td>
+    <td class="text-right val-blue">2.41x</td>
+    <td class="text-right">83</td>
+    <td class="text-right">691</td>
+    <td class="text-right"><span class="positive">+43.4%</span></td>
+    <td class="text-right"><span class="positive">+28.7%</span></td>
+    <td class="text-right"><span class="negative">−10.2%</span></td>
+  </tr><tr>
+    <td style="max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Merino Wool Socks Four Pairs | Pairs Socks">Merino Wool Socks Four Pairs | Pairs Socks</td>
+    <td class="text-right">£1,494</td>
+    <td class="text-right">£4,005</td>
+    <td class="text-right val-blue">2.68x</td>
+    <td class="text-right">67</td>
+    <td class="text-right">564</td>
+    <td class="text-right"><span class="positive">+15.9%</span></td>
+    <td class="text-right"><span class="negative">−2.1%</span></td>
+    <td class="text-right"><span class="negative">−15.5%</span></td>
+  </tr><tr>
+    <td style="max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Alpaca Socks Dandelion Yellow | Pairs Socks">Alpaca Socks Dandelion Yellow | Pairs Socks</td>
+    <td class="text-right">£1,355</td>
+    <td class="text-right">£3,318</td>
+    <td class="text-right val-blue">2.45x</td>
+    <td class="text-right">79</td>
+    <td class="text-right">848</td>
+    <td class="text-right"><span class="positive">+15.7%</span></td>
+    <td class="text-right"><span class="positive">+25.4%</span></td>
+    <td class="text-right"><span class="positive">+8.4%</span></td>
+  </tr><tr>
+    <td style="max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Alpaca Bed Socks | Gift Set | Pairs Socks">Alpaca Bed Socks | Gift Set | Pairs Socks</td>
+    <td class="text-right">£1,087</td>
+    <td class="text-right">£2,751</td>
+    <td class="text-right val-blue">2.53x</td>
+    <td class="text-right">40</td>
+    <td class="text-right">248</td>
+    <td class="text-right"><span class="positive">+6.3%</span></td>
+    <td class="text-right"><span class="positive">+100.8%</span></td>
+    <td class="text-right"><span class="positive">+88.9%</span></td>
+  </tr><tr>
+    <td style="max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="Bamboo Socks | Pairs Socks">Bamboo Socks | Pairs Socks</td>
+    <td class="text-right">£1,043</td>
+    <td class="text-right">£2,841</td>
+    <td class="text-right val-blue">2.73x</td>
+    <td class="text-right">61</td>
+    <td class="text-right">455</td>
+    <td class="text-right"><span class="positive">+51.2%</span></td>
+    <td class="text-right"><span class="positive">+65.5%</span></td>
+    <td class="text-right"><span class="positive">+9.5%</span></td>
+  </tr><tr style="font-weight:700; border-top:2px solid var(--divider);">
+    <td>Total (5 products)</td>
+    <td class="text-right">£6,977</td>
+    <td class="text-right">£17,724</td>
+    <td class="text-right val-blue">2.54x</td>
+    <td class="text-right">330</td>
+    <td class="text-right">2,806</td>
+    <td class="text-right"><span class="negative">−52.0%</span></td>
+    <td class="text-right"><span class="negative">−42.3%</span></td>
+    <td class="text-right"><span class="positive">+20.3%</span></td>
+  </tr></tbody></table></div><div class="section-label">Email</div><h2>Klaviyo campaigns</h2><p class="section-desc">5 campaigns sent this period with performance metrics.</p><div class="card"><table>
+        <thead><tr><th>Campaign</th><th class="text-right">Recipients</th><th class="text-right">Open Rate</th><th class="text-right">Click Rate</th><th class="text-right">CTOR</th><th class="text-right">Revenue</th><th class="text-right">Conv</th><th class="text-right">Unsubs</th></tr></thead><tbody><tr>
+          <td>Red socks for Christmas morning - Thurs 10th Dec</td>
+          <td class="text-right">44,548</td>
+          <td class="text-right">53.4%</td>
+          <td class="text-right">0.7%</td>
+          <td class="text-right">1.4%</td>
+          <td class="text-right val-blue">£4,080.70</td>
+          <td class="text-right">87</td>
+          <td class="text-right">213</td>
+        </tr><tr>
+          <td>A free pair of Merino - Tues 8th Dec</td>
+          <td class="text-right">52,591</td>
+          <td class="text-right">46.4%</td>
+          <td class="text-right">1.1%</td>
+          <td class="text-right">2.4%</td>
+          <td class="text-right val-blue">£8,658.89</td>
+          <td class="text-right">160</td>
+          <td class="text-right">159</td>
+        </tr><tr>
+          <td>For him - Fri 11th Dec</td>
+          <td class="text-right">47,192</td>
+          <td class="text-right">51.6%</td>
+          <td class="text-right">0.5%</td>
+          <td class="text-right">1.1%</td>
+          <td class="text-right val-blue">£5,505.12</td>
+          <td class="text-right">107</td>
+          <td class="text-right">220</td>
+        </tr><tr>
+          <td>Inky Blue - Sun 13th Dec</td>
+          <td class="text-right">16,593</td>
+          <td class="text-right">48.2%</td>
+          <td class="text-right">0.9%</td>
+          <td class="text-right">1.8%</td>
+          <td class="text-right val-blue">£1,532.10</td>
+          <td class="text-right">30</td>
+          <td class="text-right">108</td>
+        </tr><tr>
+          <td>[US] LOD last chance - Thurs 10th Dec</td>
+          <td class="text-right">7,394</td>
+          <td class="text-right">25.6%</td>
+          <td class="text-right">0.3%</td>
+          <td class="text-right">1.2%</td>
+          <td class="text-right val-blue">£113.01</td>
+          <td class="text-right">2</td>
+          <td class="text-right">66</td>
+        </tr><tr style="font-weight:700; border-top:2px solid var(--divider);">
+        <td>Total</td><td class="text-right">168,318</td><td></td><td></td><td></td>
+        <td class="text-right val-blue">£19,889.82</td>
+        <td class="text-right">386</td><td class="text-right">766</td>
+      </tr></tbody></table></div><h2>Klaviyo flows</h2><p class="section-desc">Automated flow performance for the reporting period, compared to the rolling 30-day weekly average (2026-11-14 to 2026-12-13).</p><div class="card"><table>
+        <thead><tr><th>Flow</th><th class="text-right">Recipients</th><th class="text-right">Open Rate</th><th class="text-right">Click Rate</th><th class="text-right">Revenue</th><th class="text-right">Rev/Recipient</th><th class="text-right">Rev vs 30d Avg</th><th class="text-right">RPR vs 30d Avg</th></tr></thead><tbody><tr>
+          <td>Welcome flow | Rebrand | Sep 2025</td>
+          <td class="text-right">19,037</td>
+          <td class="text-right">56.3%</td>
+          <td class="text-right">2.0%</td>
+          <td class="text-right val-blue">£10,180.81</td>
+          <td class="text-right">£0.53</td>
+          <td class="text-right"><span class="positive">+11.5%</span></td>
+          <td class="text-right"><span class="negative">−27.1%</span></td>
+        </tr><tr>
+          <td>Abandoned Checkout | Rebrand | Sep 2025 | Littledata</td>
+          <td class="text-right">1,032</td>
+          <td class="text-right">58.8%</td>
+          <td class="text-right">7.5%</td>
+          <td class="text-right val-blue">£4,086.90</td>
+          <td class="text-right">£3.96</td>
+          <td class="text-right"><span class="positive">+7.1%</span></td>
+          <td class="text-right"><span class="positive">+10.7%</span></td>
+        </tr><tr>
+          <td>Abandoned Cart  | Rebrand | Sep 2025 | Littledata</td>
+          <td class="text-right">1,350</td>
+          <td class="text-right">56.9%</td>
+          <td class="text-right">5.8%</td>
+          <td class="text-right val-blue">£2,486.25</td>
+          <td class="text-right">£1.84</td>
+          <td class="text-right"><span class="negative">−33.4%</span></td>
+          <td class="text-right"><span class="negative">−1.8%</span></td>
+        </tr><tr>
+          <td>Post Purchase Flow | Rebrand 2025</td>
+          <td class="text-right">7,381</td>
+          <td class="text-right">56.6%</td>
+          <td class="text-right">1.0%</td>
+          <td class="text-right val-blue">£1,508.67</td>
+          <td class="text-right">£0.20</td>
+          <td class="text-right"><span class="negative">−18.2%</span></td>
+          <td class="text-right"><span class="negative">−37.7%</span></td>
+        </tr><tr>
+          <td>Browse Abandonment  | Rebrand | Sep 2025 | Littledata</td>
+          <td class="text-right">1,372</td>
+          <td class="text-right">58.9%</td>
+          <td class="text-right">4.1%</td>
+          <td class="text-right val-blue">£678.65</td>
+          <td class="text-right">£0.49</td>
+          <td class="text-right"><span class="negative">−31.7%</span></td>
+          <td class="text-right"><span class="negative">−11.8%</span></td>
+        </tr><tr>
+          <td>US Welcome</td>
+          <td class="text-right">61</td>
+          <td class="text-right">65.6%</td>
+          <td class="text-right">4.9%</td>
+          <td class="text-right val-blue">£237.93</td>
+          <td class="text-right">£3.90</td>
+          <td class="text-right"><span class="negative">−52.6%</span></td>
+          <td class="text-right"><span class="negative">−0.4%</span></td>
+        </tr><tr>
+          <td>Churn series</td>
+          <td class="text-right">980</td>
+          <td class="text-right">28.0%</td>
+          <td class="text-right">0.8%</td>
+          <td class="text-right val-blue">£206.47</td>
+          <td class="text-right">£0.21</td>
+          <td class="text-right"><span class="positive">+55.4%</span></td>
+          <td class="text-right"><span class="negative">−0.3%</span></td>
+        </tr><tr>
+          <td>(KRC) First-to-Second Purchase - v3</td>
+          <td class="text-right">532</td>
+          <td class="text-right">50.2%</td>
+          <td class="text-right">0.6%</td>
+          <td class="text-right val-blue">£0.00</td>
+          <td class="text-right">£0.00</td>
+          <td class="text-right"><span class="positive">-</span></td>
+          <td class="text-right"><span class="positive">0.0%</span></td>
+        </tr><tr>
+          <td>(KRC) Non-Purchaser Conversion - v3</td>
+          <td class="text-right">68</td>
+          <td class="text-right">44.1%</td>
+          <td class="text-right">0.0%</td>
+          <td class="text-right val-blue">£0.00</td>
+          <td class="text-right">£0.00</td>
+          <td class="text-right"><span class="positive">-</span></td>
+          <td class="text-right"><span class="positive">0.0%</span></td>
+        </tr></tbody></table></div><div class="section-label">Acquisition</div><h2>Traffic source mix</h2><p class="section-desc">Orders attributed by traffic source from Shopify referral data.</p><div class="card"><div class="source-bar"><div class="source-segment source-meta" style="width:3.8279400157853196%">Meta 4%</div><div class="source-segment source-google" style="width:12.825572217837411%">Google 13%</div><div class="source-segment source-direct" style="width:66.16022099447514%">Direct 66%</div><div class="source-segment source-organic" style="width:3.0781373322809786%">Organic 3%</div><div class="source-segment source-other" style="width:14.009471191791633%">Other 14%</div></div><table><thead><tr><th>Channel</th><th class="text-right">Orders</th><th class="text-right">Revenue</th><th class="text-right">% of Orders</th><th class="text-right">% of Revenue</th><th class="text-right">Orders &Delta;</th></tr></thead><tbody><tr><td><span class="badge badge-blue">Meta</span></td><td class="text-right">194</td><td class="text-right">£9,920</td><td class="text-right">3.8%</td><td class="text-right">4.0%</td><td class="text-right"><span class="positive">+14.1%</span></td></tr><tr><td><span class="badge badge-blue">Google</span></td><td class="text-right">650</td><td class="text-right">£30,544</td><td class="text-right">12.8%</td><td class="text-right">12.3%</td><td class="text-right"><span class="positive">+34.0%</span></td></tr><tr><td><span class="badge badge-blue">Email</span></td><td class="text-right">5</td><td class="text-right">£222</td><td class="text-right">0.1%</td><td class="text-right">0.1%</td><td class="text-right"><span class="negative">−28.6%</span></td></tr><tr><td><span class="badge badge-blue">Direct</span></td><td class="text-right">3353</td><td class="text-right">£167,899</td><td class="text-right">66.2%</td><td class="text-right">67.4%</td><td class="text-right"><span class="positive">+27.0%</span></td></tr><tr><td><span class="badge badge-blue">Organic</span></td><td class="text-right">156</td><td class="text-right">£7,727</td><td class="text-right">3.1%</td><td class="text-right">3.1%</td><td class="text-right"><span class="positive">+38.1%</span></td></tr><tr><td><span class="badge badge-blue">Other</span></td><td class="text-right">710</td><td class="text-right">£32,872</td><td class="text-right">14.0%</td><td class="text-right">13.2%</td><td class="text-right"><span class="positive">+17.5%</span></td></tr></tbody></table></div>
+<div class="report-footer">
+  <span>Kova Commerce</span>
+  <span>kovacommerce.ai</span>
+  <span>Confidential</span>
+</div>
+</body>
+</html>
